@@ -60,3 +60,50 @@ It's completely normal for multi-stage docker builds to have heavy build stages.
 I made sure to select small but funcitonal images, instead of running go or node which was massive, I landed on bookworm/bookworm-slim for my Golang and Node build stages which helped reduce the size of my image after it was built. 
 
 When attempting to run my image, I ran into a few errors. One error was that `make` seemed not to be recognised. To install make I had to use APT since the `Bookworm` tag uses debian. Additionally, the docker build environment is automatically in root so sudo was not required.
+
+
+## DOCKER COMPOSE HEALTHCHECK
+
+I ran into an error when trying to run my image:
+
+```
+failed to get last migration record (app/pkg/dbx/migrate.go:57)
+pq: the database system is starting up (57P03)
+```
+
+Fider attempted to connect while Postgres was still in the startup phase, fider attempted to fetch the migrations but postgres was not ready to accept hence the error.
+
+The fix was adding a healthcheck in my docker-compose.yml file which confirmed that Postgres was healthy before Fider could begin migrating.
+
+In my db healtheck in the docker-compose.yml file, 
+
+I added `retries: 5` to allow Fider to 'knock on the door' (allow the healthcheck to fail 5 consecutive times, giving the db ample time to begin accepting connections). 
+
+However, a better solution was to add a condition of the db being healthy (ready). This lets Fider wait until Postgres passes the healtcheck:
+
+`condition: service_healthy`
+
+References: 
+1) https://github.com/peter-evans/docker-compose-healthcheck
+2) https://stackoverflow.com/questions/65115627/safe-ways-to-specify-postgres-parameters-for-healthchecks-in-docker-compose
+3) [PostgreSQL documentation on pg_isready command](https://www.postgresql.org/docs/9.4/app-pg-isready.html)
+4) [docker compose db healthcheck conditions](https://oneuptime.com/blog/post/2026-01-25-docker-compose-depends-on/view)
+
+
+## CONTAINER RUNNNG
+
+![alt text](<images/Screenshot (41).png>)
+
+
+The images were adjusted iteratively. 
+
+The following image shows multiple versions of fider images: 
+
+The latest is fider_image5.
+
+![alt text](<images/Screenshot (42).png>)
+
+## UPLOADING THE IAMAGE TO ECR
+
+The latest image has been pushed to Amazon ECR (Elastic Container Registry).
+The reasons why I am uploading the image to ECR is so that my AWS services have a secure place to pull from to get te application running (and also to free up local disk space).

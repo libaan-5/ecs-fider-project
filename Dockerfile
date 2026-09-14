@@ -31,19 +31,19 @@ RUN make build-ui && make build-ssr
 # Stage 3:
 FROM debian:bookworm-slim
 WORKDIR /app
+
 COPY --from=go_build_stage /app/fider .
+COPY --from=go_build_stage /app/migrations ./migrations
 COPY --from=node_build_stage /app/dist ./dist
 COPY --from=node_build_stage /app/ssr.js . 
 
+COPY --from=node_build_stage /app/locale ./locale 
 COPY --from=node_build_stage /app/app ./app
 COPY --from=node_build_stage /app/etc ./etc
-COPY --from=node_build_stage /app/locale ./locale
-COPY --from=node_build_stage /app/migrations ./migrations
-COPY --from=node_build_stage /app/public ./public
 COPY --from=node_build_stage /app/scripts ./scripts
 COPY --from=node_build_stage /app/views ./views
-COPY --from=node_build_stage /app/.babelrc .
 COPY --from=node_build_stage /app/static ./static
 
 EXPOSE 3000
+SHELL ["/bin/bash", "-c"]
 CMD ./fider migrate && ./fider
