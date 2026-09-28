@@ -103,7 +103,22 @@ The latest is fider_image5.
 
 ![alt text](<images/Screenshot (42).png>)
 
-## UPLOADING THE IAMAGE TO ECR
+## UPLOADING THE IMAGE TO ECR
 
 The latest image has been pushed to Amazon ECR (Elastic Container Registry).
 The reasons why I am uploading the image to ECR is so that my AWS services have a secure place to pull from to get te application running (and also to free up local disk space).
+
+## CREATED THE REPOSITORY IN AWS ECR
+
+- I made the ECR repo private so that it can be accessed using IAM policies/roles.
+- A public repo would make the image public meaning anyone could download the image which I don't want for privacy.
+
+![alt text](<images/Screenshot (43).png>)
+
+Installed the AWS CLI so I could upload the image to ECR via the terminal (before CI/CD is introduced). 
+
+![alt text](<images/Screenshot (44).png>)
+
+Pushed the image, and made sure that my AWS credentials were linked to the CLI using `aws configure`.
+
+[This is the reason](https://stackoverflow.com/questions/77207485/why-are-there-extra-untagged-images-in-amazon-ecr-after-doing-docker-push) why 3 images were displayed in the repo.
