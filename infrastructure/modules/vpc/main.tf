@@ -7,6 +7,16 @@ resource "aws_vpc" "main" {
   }
 }
 
+# Create an Internet Gateway within the VPC
+
+resource "aws_internet_gateway" "gw" {
+  vpc_id = aws_vpc.main.id
+
+  tags = {
+    Name = "main"
+  }
+}
+
 # 2 availability zones (eu-west-2a and eu-west-2b)
 
 data "aws_availability_zone" "az-1" {
