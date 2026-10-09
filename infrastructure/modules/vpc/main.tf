@@ -90,3 +90,25 @@ resource "aws_subnet" "public-2" {
     Name = "ecs-subnet-public-2"
   }
 }
+
+# Create the Application Load Balancer
+
+resource "aws_lb" "alb" {
+  name               = "ecs-alb"
+  internal           = false
+  load_balancer_type = "application"
+  security_groups    = [aws_security_group.alb.id]
+  subnets            = [for subnet in aws_subnet.public : subnet.id]
+
+  enable_deletion_protection = true
+
+  access_logs {
+    bucket  = aws_s3_bucket.lb_logs.id
+    prefix  = "test-lb"
+    enabled = true
+  }
+
+  tags = {
+    Environment = "production"
+  }
+}
