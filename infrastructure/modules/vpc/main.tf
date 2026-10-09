@@ -30,11 +30,11 @@ data "aws_availability_zone" "az-2" {
 # Create a NAT Gateway within the VPC
 
 resource "aws_nat_gateway" "ngw" {
-  allocation_id = aws_eip.example.id
+  allocation_id = aws_eip.one.id
   subnet_id     = aws_subnet.public-1.id
 
   tags = {
-    Name = "gw NAT"
+    Name = "NAT GW"
   }
 
   # To ensure proper ordering, it is recommended to add an explicit dependency
@@ -42,6 +42,10 @@ resource "aws_nat_gateway" "ngw" {
   depends_on = [aws_internet_gateway.gw]
 }
 
+resource "aws_eip" "one" {
+  instance = aws_nat_gateway.ngw.id
+  domain   = "vpc"
+}
 
 # 2 Private Subnets
 
