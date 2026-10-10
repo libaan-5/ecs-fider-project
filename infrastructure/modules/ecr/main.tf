@@ -6,4 +6,3 @@ resource "aws_ecr_repository" "ecs_fider_repo" {
     scan_on_push = true
   }
 }
-
