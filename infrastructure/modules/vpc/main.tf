@@ -43,7 +43,6 @@ resource "aws_nat_gateway" "ngw" {
 }
 
 resource "aws_eip" "one" {
-  instance = aws_nat_gateway.ngw.id
   domain   = "vpc"
 }
 
