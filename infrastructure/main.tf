@@ -12,6 +12,9 @@ module "ecs" {
 
 module "rds" {
   source = "./modules/rds"
+
+  private_subnet_1 = module.vpc.private_subnet_1
+  private_subnet_2 = module.vpc.private_subnet_2
 }
 
 module "vpc" {
