@@ -1,13 +1,13 @@
 resource "aws_db_instance" "default" {
   allocated_storage    = 10
-  db_name              = "mydb"
+  db_name              = "fider"
   engine               = "postgres"
   engine_version       = "18.3"
   instance_class       = "db.t3.micro"
   username             = "fider"
   password             = "fider"
   parameter_group_name = "postgres18"
-  db_subnet_group_name = aws_db_subnet_group.rds.id
+  db_subnet_group_name = aws_db_subnet_group.rds.name
 
   skip_final_snapshot  = true
   publicly_accessible = false
