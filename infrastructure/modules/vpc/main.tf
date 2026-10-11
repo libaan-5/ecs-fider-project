@@ -90,6 +90,12 @@ resource "aws_subnet" "public-2" {
   }
 }
 
+# S3 for ALB
+
+resource "aws_s3_bucket" "alb-logs" {
+  bucket = "ecs-alb-access-logs"
+}
+
 # Create the Application Load Balancer
 
 resource "aws_lb" "alb" {
@@ -97,13 +103,13 @@ resource "aws_lb" "alb" {
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb.id]
-  subnets            = [for subnet in aws_subnet.public : subnet.id]
+  subnets            = [aws_subnet.public-1.id, aws_subnet.public-2.id]
 
   enable_deletion_protection = true
 
   access_logs {
-    bucket  = aws_s3_bucket.lb_logs.id
-    prefix  = "test-lb"
+    bucket  = aws_s3_bucket.alb-logs.id
+    prefix  = "alb-logs"
     enabled = true
   }
 
