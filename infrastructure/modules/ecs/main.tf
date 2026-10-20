@@ -46,14 +46,30 @@ resource "aws_ecs_task_definition" "service" {
   container_definitions = jsonencode([
     {
       name      = "first"
-      image     = "service-first"
+      image     = "${aws_ecr_repository.ecs_fider_repo.repository_url}:latest"
       cpu       = 10
       memory    = 256
       essential = true
       portMappings = [
         {
-          containerPort = 80
-          hostPort      = 80
+          containerPort = 3000
+          protocol = "tcp"
+        }
+      ]
+      environment = [
+        {
+          name  = "DB_HOST"
+          value = aws_db_instance.fider.address
+        },
+        {
+          name  = "DB_PORT"
+          value = "5432"
+        }
+      ]
+      secrets = [
+        {
+          name      = "DB_PASSWORD"
+          valueFrom = aws_secretsmanager_secret.db_password.arn
         }
       ]
     }
@@ -79,11 +95,6 @@ resource "aws_iam_role" "ecs_task_execution_role" {
     ]
 })
 }
-
-# resource "aws_iam_role" "role" {
-#   name               = "test-role"
-#   assume_role_policy = data.aws_iam_policy_document.assume_role.json
-# }
 
 resource "aws_iam_role_policy_attachment" "ecs_execution" {
   role       = aws_iam_role.ecs_task_execution_role.name
