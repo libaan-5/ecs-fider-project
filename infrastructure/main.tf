@@ -8,6 +8,8 @@ module "ecr" {
 
 module "ecs" {
   source = "./modules/ecs"
+
+  jwt_secret = var.jwt_secret
 }
 
 module "rds" {
@@ -15,6 +17,7 @@ module "rds" {
 
   private_subnet_1 = module.vpc.private_subnet_1
   private_subnet_2 = module.vpc.private_subnet_2
+  db_password      = var.db_password
 }
 
 module "vpc" {
