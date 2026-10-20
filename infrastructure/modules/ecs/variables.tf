@@ -6,3 +6,7 @@ variable "jwt_secret" {
 variable "endpoint" {
   type = string
 }
+
+variable "db_password" {
+  type = string
+}
