@@ -64,17 +64,14 @@ resource "aws_ecs_task_definition" "service" {
         {
           name  = "EMAIL_NOREPLY"
           value = "noreply@yourdomain.com"
-        }
-      ]
-
-      secrets = [
+        },
         # {
         #   name      = "DATABASE_URL"
-        #   valueFrom = var.database_url_secret_arn
+        #   value = var.database_url
         # },
         {
           name      = "JWT_SECRET"
-          valueFrom = var.jwt_secret
+          value = var.jwt_secret
         }
       ]
     }
