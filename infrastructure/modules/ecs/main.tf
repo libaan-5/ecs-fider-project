@@ -23,7 +23,7 @@ resource "aws_ecs_service" "main" {
 
   load_balancer {
     target_group_arn = aws_lb_target_group.tg.arn
-    container_name   = "fider"
+    container_name   = "first"
     container_port   = 3000
   }
 
@@ -58,18 +58,23 @@ resource "aws_ecs_task_definition" "service" {
       ]
       environment = [
         {
-          name  = "DB_HOST"
-          value = aws_db_instance.fider.address
+          name  = "BASE_URL"
+          value = "https://app.libaanolow.co.uk"
         },
         {
-          name  = "DB_PORT"
-          value = "5432"
+          name  = "EMAIL_NOREPLY"
+          value = "noreply@yourdomain.com"
         }
       ]
+
       secrets = [
+        # {
+        #   name      = "DATABASE_URL"
+        #   valueFrom = var.database_url_secret_arn
+        # },
         {
-          name      = "DB_PASSWORD"
-          valueFrom = aws_secretsmanager_secret.db_password.arn
+          name      = "JWT_SECRET"
+          valueFrom = var.jwt_secret
         }
       ]
     }
