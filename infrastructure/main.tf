@@ -10,6 +10,7 @@ module "ecs" {
   source = "./modules/ecs"
 
   jwt_secret = var.jwt_secret
+  endpoint = module.rds.endpoint
 }
 
 module "rds" {

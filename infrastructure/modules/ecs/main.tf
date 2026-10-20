@@ -65,10 +65,10 @@ resource "aws_ecs_task_definition" "service" {
           name  = "EMAIL_NOREPLY"
           value = "noreply@yourdomain.com"
         },
-        # {
-        #   name      = "DATABASE_URL"
-        #   value = var.database_url
-        # },
+        {
+          name      = "DATABASE_URL"
+          value = "postgres://postgres:fider_pw@database-1.ctcsgseiemfl.eu-west-2.rds.amazonaws.com:5432/postgres?sslmode=require"
+        },
         {
           name      = "JWT_SECRET"
           value = var.jwt_secret
