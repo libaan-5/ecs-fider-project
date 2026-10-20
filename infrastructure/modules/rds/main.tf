@@ -5,7 +5,7 @@ resource "aws_db_instance" "default" {
   engine_version       = "18.3"
   instance_class       = "db.t3.micro"
   username             = "fider"
-  password             = "fider"
+  password             = var.db_password
   parameter_group_name = "postgres18"
   db_subnet_group_name = aws_db_subnet_group.rds.name
 
