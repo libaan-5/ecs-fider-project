@@ -46,7 +46,7 @@ resource "aws_ecs_task_definition" "service" {
   container_definitions = jsonencode([
     {
       name      = "first"
-      image     = "${aws_ecr_repository.ecs_fider_repo.repository_url}:latest"
+      image     = "${var.repository_url}:latest"
       cpu       = 10
       memory    = 256
       essential = true
