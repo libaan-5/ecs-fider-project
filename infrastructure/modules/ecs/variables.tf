@@ -19,3 +19,15 @@ variable "repository_url" {
 variable "target_group_arn" {
   type = string
 }
+
+variable "private_subnet_1" {
+  type = string
+}
+
+variable "private_subnet_2" {
+  type = string
+}
+
+variable "ecs_security_group_id" {
+  type = string
+}

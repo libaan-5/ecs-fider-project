@@ -15,6 +15,16 @@ resource "aws_ecs_service" "main" {
   desired_count   = 1 
   iam_role        = aws_iam_role.ecs_task_execution_role.arn
 
+  network_configuration {
+  subnets = [
+    var.private_subnet_1,
+    var.private_subnet_2
+  ]
+
+  security_groups  = [var.ecs_security_group_id]
+  assign_public_ip = false
+}
+
   ordered_placement_strategy {
     type  = "binpack"
     field = "cpu"
