@@ -66,7 +66,7 @@ resource "aws_ecs_task_definition" "service" {
         },
         {
           name      = "DATABASE_URL"
-          value = "postgres://fider:${var.db_password}@${var.endpoint}:5432/fider?sslmode=require"
+          value = "postgres://fider:${var.db_password}@${var.endpoint}/fider?sslmode=require"
         },
         {
           name      = "JWT_SECRET"
