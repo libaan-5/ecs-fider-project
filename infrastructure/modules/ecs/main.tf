@@ -25,20 +25,10 @@ resource "aws_ecs_service" "main" {
   assign_public_ip = false
 }
 
-  ordered_placement_strategy {
-    type  = "binpack"
-    field = "cpu"
-  }
-
   load_balancer {
     target_group_arn = var.target_group_arn
     container_name   = "first"
     container_port   = 3000
-  }
-
-  placement_constraints {
-    type       = "memberOf"
-    expression = "attribute:ecs.availability-zone in [us-west-2a, us-west-2b]"
   }
 }
 
