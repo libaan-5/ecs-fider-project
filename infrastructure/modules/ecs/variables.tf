@@ -11,3 +11,7 @@ variable "db_password" {
   type = string
   sensitive = true
 }
+
+variable "repository_url" {
+  type = string
+}
