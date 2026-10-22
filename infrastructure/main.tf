@@ -12,7 +12,8 @@ module "ecs" {
   jwt_secret = var.jwt_secret
   endpoint = module.rds.endpoint
   db_password = var.db_password
-  repository_url = module.repository_url
+  repository_url = module.ecr.repository_url
+  target_group_arn = module.vpc.target_group_arn
 }
 
 module "rds" {
