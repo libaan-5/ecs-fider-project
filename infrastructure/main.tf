@@ -29,4 +29,6 @@ module "rds" {
 
 module "vpc" {
   source = "./modules/vpc"
+
+  acm_certificate_arn = module.acm.acm_certificate_arn
 }
