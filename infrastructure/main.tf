@@ -9,13 +9,13 @@ module "ecr" {
 module "ecs" {
   source = "./modules/ecs"
 
-  jwt_secret = var.jwt_secret
-  endpoint = module.rds.endpoint
-  db_password = var.db_password
-  repository_url = module.ecr.repository_url
-  target_group_arn = module.vpc.target_group_arn
-  private_subnet_1 = module.vpc.private_subnet_1
-  private_subnet_2 = module.vpc.private_subnet_2
+  jwt_secret            = var.jwt_secret
+  endpoint              = module.rds.endpoint
+  db_password           = var.db_password
+  repository_url        = module.ecr.repository_url
+  target_group_arn      = module.vpc.target_group_arn
+  private_subnet_1      = module.vpc.private_subnet_1
+  private_subnet_2      = module.vpc.private_subnet_2
   ecs_security_group_id = module.vpc.ecs_security_group_id
 }
 
