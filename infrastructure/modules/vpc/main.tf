@@ -93,7 +93,7 @@ resource "aws_subnet" "public-2" {
 # S3 for ALB
 
 resource "aws_s3_bucket" "alb-logs" {
-  bucket = "ecs-alb-access-logs"
+  bucket = "ecs-alb-access-logss-libaan-2026"
 }
 
 # Create the Application Load Balancer
@@ -104,7 +104,7 @@ resource "aws_lb" "alb" {
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb.id]
   subnets            = [aws_subnet.public-1.id, aws_subnet.public-2.id]
-
+  depends_on = [aws_s3_bucket_policy.allow_alb_bucket]
   enable_deletion_protection = true
 
   access_logs {
@@ -116,6 +116,23 @@ resource "aws_lb" "alb" {
   tags = {
     Environment = "production"
   }
+}
+
+resource "aws_s3_bucket_policy" "allow_alb_bucket" {
+  bucket = aws_s3_bucket.alb-logs.id
+  policy = jsonencode({
+  "Version":"2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "logdelivery.elasticloadbalancing.amazonaws.com"
+      },
+      "Action": "s3:PutObject",
+      "Resource": "${aws_s3_bucket.alb-logs.arn}/alb-logs/AWSLogs/463256610751/*"
+    }
+  ]
+  })
 }
 
 resource "aws_lb_target_group" "tg" {

@@ -13,7 +13,7 @@ resource "aws_ecs_service" "main" {
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.service.arn
   desired_count   = 1 
-  iam_role        = aws_iam_role.ecs_task_execution_role.arn
+  launch_type = "FARGATE"
 
   network_configuration {
   subnets = [
@@ -82,7 +82,7 @@ resource "aws_ecs_task_definition" "service" {
 }
 
 resource "aws_iam_role" "ecs_task_execution_role" {
-  name = "ecsTaskExecutionRole"
+  name = "ecsTaskExecutionRole-main"
   assume_role_policy = jsonencode({
     "Version": "2012-10-17",
     "Statement": [

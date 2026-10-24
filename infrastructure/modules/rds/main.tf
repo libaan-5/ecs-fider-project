@@ -6,7 +6,6 @@ resource "aws_db_instance" "default" {
   instance_class       = "db.t3.micro"
   username             = "fider"
   password             = var.db_password
-  parameter_group_name = "postgres18"
   db_subnet_group_name = aws_db_subnet_group.rds.name
 
   skip_final_snapshot  = true
