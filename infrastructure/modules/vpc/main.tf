@@ -94,6 +94,8 @@ resource "aws_subnet" "public-2" {
 
 resource "aws_s3_bucket" "alb-logs" {
   bucket = "ecs-alb-access-logss-libaan-2026"
+
+  force_destroy = true
 }
 
 # Create the Application Load Balancer
@@ -105,7 +107,7 @@ resource "aws_lb" "alb" {
   security_groups    = [aws_security_group.alb.id]
   subnets            = [aws_subnet.public-1.id, aws_subnet.public-2.id]
   depends_on = [aws_s3_bucket_policy.allow_alb_bucket]
-  enable_deletion_protection = true
+  enable_deletion_protection = false
 
   access_logs {
     bucket  = aws_s3_bucket.alb-logs.id
