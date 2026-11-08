@@ -49,7 +49,7 @@ module "vpc" {
 }
 
 resource "aws_acm_certificate_validation" "validation" {
-  certificate_arn         = aws_acm_certificate_validation.validation.certificate_arn
+  certificate_arn         = module.acm.certificate_arn
   validation_record_fqdns = [for record in module.cert_validation.validation_dns_record : record.fqdn]
 }
 
