@@ -1,8 +1,13 @@
 module "acm" {
   source = "./modules/acm"
+}
+
+module "cloudflare" {
+  source = "./modules/cloudflare"
 
   dns_name = module.vpc.dns_name
 }
+
 
 module "ecr" {
   source = "./modules/ecr"
