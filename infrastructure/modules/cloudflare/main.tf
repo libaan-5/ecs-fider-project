@@ -3,6 +3,12 @@ resource "cloudflare_dns_record" "dns_record" {
   proxied = false
   ttl = 1
   type = "CNAME"
-  zone_id = "86f0a3a3b136c5ca0cea679088a65599"
+  zone_id = data.cloudflare_zone.zone
   content = var.dns_name
+}
+
+data "cloudflare_zone" "zone" {
+  filter = {
+    name = "libaanolow.co.uk"
+  }
 }
