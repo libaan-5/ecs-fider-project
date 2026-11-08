@@ -3,5 +3,5 @@ variable "domain_validation_options" {
 }
 
 variable "zone_id" {
-    type = number
+  type = number
 }

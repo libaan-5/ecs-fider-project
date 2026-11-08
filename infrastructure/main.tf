@@ -1,7 +1,5 @@
 module "acm" {
   source = "./modules/acm"
-
-  validation_dns_record = module.cloudflare_validation.validation_dns_record
 }
 
 module "cloudflare" {
@@ -10,13 +8,12 @@ module "cloudflare" {
   dns_name = module.vpc.dns_name
 }
 
-module "cloudflare_validation" {
-  source = "./modules/cloudflare_validation"
+module "cert_validation" {
+  source = "./modules/cert_validation"
 
   domain_validation_options = module.acm.domain_validation_options
-  zone_id = module.cloudflare.zone_id
+  zone_id                   = module.cloudflare.zone_id
 }
-
 
 module "ecr" {
   source = "./modules/ecr"
@@ -50,3 +47,9 @@ module "vpc" {
 
   acm_certificate_arn = module.acm.acm_certificate_arn
 }
+
+resource "aws_acm_certificate_validation" "validation" {
+  certificate_arn         = var.acm_certificate_arn
+  validation_record_fqdns = [for record in var.validation_dns_record : record.fqdn]
+}
+

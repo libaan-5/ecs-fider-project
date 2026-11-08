@@ -12,3 +12,11 @@ variable "cloudflare_api_token" {
   type      = string
   sensitive = true
 }
+
+variable "validation_dns_record" {
+  type = any
+}
+
+variable "acm_certificate_arn" {
+  type = string
+}
