@@ -45,11 +45,11 @@ module "rds" {
 module "vpc" {
   source = "./modules/vpc"
 
-  acm_certificate_arn = module.acm.acm_certificate_arn
+  acm_certificate_arn = aws_acm_certificate_validation.validation.certificate_arn
 }
 
 resource "aws_acm_certificate_validation" "validation" {
-  certificate_arn         = var.acm_certificate_arn
-  validation_record_fqdns = [for record in var.validation_dns_record : record.fqdn]
+  certificate_arn         = aws_acm_certificate_validation.validation.certificate_arn
+  validation_record_fqdns = [for record in module.cert_validation.validation_dns_record : record.fqdn]
 }
 
