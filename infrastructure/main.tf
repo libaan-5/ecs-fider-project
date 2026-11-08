@@ -1,5 +1,7 @@
 module "acm" {
   source = "./modules/acm"
+
+  dns_name = module.vpc.dns_name
 }
 
 module "ecr" {

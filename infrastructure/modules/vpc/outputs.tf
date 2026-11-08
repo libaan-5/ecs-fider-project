@@ -17,3 +17,7 @@ output "ecs_security_group_id" {
 output "rds_security_group_id" {
   value = aws_security_group.rds.id
 }
+
+output "dns_name" {
+  value = aws_lb.alb.dns_name
+}
