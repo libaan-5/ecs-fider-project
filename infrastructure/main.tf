@@ -1,12 +1,20 @@
 module "acm" {
   source = "./modules/acm"
+
+  validation_dns_record = module.cloudflare_validation.validation_dns_record
 }
 
 module "cloudflare" {
   source = "./modules/cloudflare"
 
-  dns_name                  = module.vpc.dns_name
+  dns_name = module.vpc.dns_name
+}
+
+module "cloudflare_validation" {
+  source = "./modules/cloudflare_validation"
+
   domain_validation_options = module.acm.domain_validation_options
+  zone_id = module.cloudflare.zone_id
 }
 
 
