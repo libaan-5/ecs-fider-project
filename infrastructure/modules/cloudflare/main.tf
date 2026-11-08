@@ -3,7 +3,7 @@ resource "cloudflare_dns_record" "dns_record" {
   proxied = false
   ttl     = 1
   type    = "CNAME"
-  zone_id = data.cloudflare_zone.zone
+  zone_id = data.cloudflare_zone.zone.id
   content = var.dns_name
 }
 
@@ -18,6 +18,7 @@ resource "cloudflare_dns_record" "validation" {
   }
 
   zone_id = data.cloudflare_zone.zone.id
+  ttl     = 1
   name    = each.value.name
   type    = each.value.type
   content = each.value.value
