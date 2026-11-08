@@ -16,7 +16,7 @@ resource "aws_vpc_security_group_ingress_rule" "alb-ingress" {
 }
 
 resource "aws_vpc_security_group_egress_rule" "alb-egress-to-ecs" {
-  security_group_id = aws_security_group.alb.id
+  security_group_id            = aws_security_group.alb.id
   referenced_security_group_id = aws_security_group.ecs-task.id
 
   from_port   = 3000
@@ -33,7 +33,7 @@ resource "aws_security_group" "rds" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "rds-ingress" {
-  security_group_id = aws_security_group.rds.id
+  security_group_id            = aws_security_group.rds.id
   referenced_security_group_id = aws_security_group.ecs-task.id
 
   from_port   = 5432
@@ -50,7 +50,7 @@ resource "aws_security_group" "ecs-task" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "ecs-ingress" {
-  security_group_id = aws_security_group.ecs-task.id
+  security_group_id            = aws_security_group.ecs-task.id
   referenced_security_group_id = aws_security_group.alb.id
 
   from_port   = 3000
@@ -59,7 +59,7 @@ resource "aws_vpc_security_group_ingress_rule" "ecs-ingress" {
 }
 
 resource "aws_vpc_security_group_egress_rule" "ecs-egress-to-rds" {
-  security_group_id = aws_security_group.ecs-task.id
+  security_group_id            = aws_security_group.ecs-task.id
   referenced_security_group_id = aws_security_group.rds.id
 
   from_port   = 5432

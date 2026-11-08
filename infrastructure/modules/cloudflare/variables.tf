@@ -1,7 +1,7 @@
 variable "dns_name" {
-    type = string
+  type = string
 }
 
 variable "domain_validation_options" {
-    type = string
+  type = any
 }

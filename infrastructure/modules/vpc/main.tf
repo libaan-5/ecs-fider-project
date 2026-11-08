@@ -2,7 +2,7 @@
 resource "aws_vpc" "main" {
   cidr_block = "10.0.0.0/16"
 
-   tags = {
+  tags = {
     Name = "ecs-project"
   }
 }
@@ -43,14 +43,14 @@ resource "aws_nat_gateway" "ngw" {
 }
 
 resource "aws_eip" "one" {
-  domain   = "vpc"
+  domain = "vpc"
 }
 
 # 2 Private Subnets
 
 resource "aws_subnet" "private-1" {
-  vpc_id     = aws_vpc.main.id
-  cidr_block = "10.0.11.0/24"
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.11.0/24"
   availability_zone = data.aws_availability_zone.az-1.name
 
   tags = {
@@ -59,8 +59,8 @@ resource "aws_subnet" "private-1" {
 }
 
 resource "aws_subnet" "private-2" {
-  vpc_id     = aws_vpc.main.id
-  cidr_block = "10.0.12.0/24"
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.12.0/24"
   availability_zone = data.aws_availability_zone.az-2.name
 
   tags = {
@@ -71,8 +71,8 @@ resource "aws_subnet" "private-2" {
 # 2 Public Subnets
 
 resource "aws_subnet" "public-1" {
-  vpc_id     = aws_vpc.main.id
-  cidr_block = "10.0.1.0/24"
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.1.0/24"
   availability_zone = data.aws_availability_zone.az-1.name
 
   tags = {
@@ -81,8 +81,8 @@ resource "aws_subnet" "public-1" {
 }
 
 resource "aws_subnet" "public-2" {
-  vpc_id     = aws_vpc.main.id
-  cidr_block = "10.0.2.0/24"
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.2.0/24"
   availability_zone = data.aws_availability_zone.az-2.name
 
   tags = {
@@ -101,12 +101,12 @@ resource "aws_s3_bucket" "alb-logs" {
 # Create the Application Load Balancer
 
 resource "aws_lb" "alb" {
-  name               = "ecs-alb"
-  internal           = false
-  load_balancer_type = "application"
-  security_groups    = [aws_security_group.alb.id]
-  subnets            = [aws_subnet.public-1.id, aws_subnet.public-2.id]
-  depends_on = [aws_s3_bucket_policy.allow_alb_bucket]
+  name                       = "ecs-alb"
+  internal                   = false
+  load_balancer_type         = "application"
+  security_groups            = [aws_security_group.alb.id]
+  subnets                    = [aws_subnet.public-1.id, aws_subnet.public-2.id]
+  depends_on                 = [aws_s3_bucket_policy.allow_alb_bucket]
   enable_deletion_protection = false
 
   access_logs {
@@ -123,17 +123,17 @@ resource "aws_lb" "alb" {
 resource "aws_s3_bucket_policy" "allow_alb_bucket" {
   bucket = aws_s3_bucket.alb-logs.id
   policy = jsonencode({
-  "Version":"2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": {
-        "Service": "logdelivery.elasticloadbalancing.amazonaws.com"
-      },
-      "Action": "s3:PutObject",
-      "Resource": "${aws_s3_bucket.alb-logs.arn}/alb-logs/AWSLogs/463256610751/*"
-    }
-  ]
+    "Version" : "2012-10-17",
+    "Statement" : [
+      {
+        "Effect" : "Allow",
+        "Principal" : {
+          "Service" : "logdelivery.elasticloadbalancing.amazonaws.com"
+        },
+        "Action" : "s3:PutObject",
+        "Resource" : "${aws_s3_bucket.alb-logs.arn}/alb-logs/AWSLogs/463256610751/*"
+      }
+    ]
   })
 }
 
