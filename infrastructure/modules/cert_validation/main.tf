@@ -8,10 +8,16 @@ resource "cloudflare_dns_record" "validation" {
     }
   }
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.zone.id
   ttl     = 1
   name    = each.value.name
   type    = each.value.type
   content = each.value.value
 
+}
+
+data "cloudflare_zone" "zone" {
+  filter = {
+    name = "libaanolow.co.uk"
+  }
 }

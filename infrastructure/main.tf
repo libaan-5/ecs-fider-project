@@ -12,7 +12,6 @@ module "cert_validation" {
   source = "./modules/cert_validation"
 
   domain_validation_options = module.acm.domain_validation_options
-  zone_id                   = module.cloudflare.zone_id
 }
 
 module "ecr" {
@@ -50,6 +49,6 @@ module "vpc" {
 
 resource "aws_acm_certificate_validation" "validation" {
   certificate_arn         = module.acm.certificate_arn
-  validation_record_fqdns = [for record in module.cert_validation.validation_dns_record : record.fqdn]
+  validation_record_fqdns = [for record in module.cert_validation.validation_dns_record : record.name]
 }
 
