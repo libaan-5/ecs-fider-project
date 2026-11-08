@@ -5,7 +5,8 @@ module "acm" {
 module "cloudflare" {
   source = "./modules/cloudflare"
 
-  dns_name = module.vpc.dns_name
+  dns_name                  = module.vpc.dns_name
+  domain_validation_options = module.acm.domain_validation_options
 }
 
 
