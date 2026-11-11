@@ -69,11 +69,11 @@ __pycache__/
 *.pyo
 *.pyd
 .Python
-env/
-venv/
-ENV/
-ENV.bak/
-venv.bak/
+/env/
+/venv/
+/ENV/
+/ENV.bak/
+/venv.bak/
 .pytest_cache/
 .pyre/
 .mypy_cache/
