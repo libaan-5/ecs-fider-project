@@ -30,3 +30,40 @@ resource "aws_iam_openid_connect_provider" "github" {
     "sts.amazonaws.com",
   ]
 }
+
+data "aws_iam_policy_document" "actions_to_ecr_policy" {
+  statement {
+    effect = "Allow"
+    actions = [
+      "ecr:GetAuthorizationToken"
+    ]
+
+    resources = ["*"]
+  }
+
+  statement {
+    effect = "Allow"
+    actions = [
+      "ecr:CompleteLayerUpload",
+      "ecr:UploadLayerPart",
+      "ecr:InitiateLayerUpload",
+      "ecr:BatchCheckLayerAvailability",
+      "ecr:PutImage",
+      "ecr:BatchGetImage"
+    ]
+
+    resources = [
+      "arn:aws:ecr:eu-west-2:463256610751:repository/ecs_fider_repo"
+    ]
+  }
+}
+
+resource "aws_iam_policy" "actions_to_ecr_attachment_policy" {
+  name   = "actions_to_ecr_attachment_policy"
+  policy = data.aws_iam_policy_document.actions_to_ecr_policy.json
+}
+
+resource "aws_iam_role_policy_attachment" "actions_to_aws_attachment" {
+  role       = aws_iam_role.actions_to_aws_role.name
+  policy_arn = aws_iam_policy.actions_to_ecr_attachment_policy.arn
+}
