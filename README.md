@@ -138,7 +138,7 @@ Error 1: Credentials could not be loaded, please check your action inputs: Could
 
 In deploy.yml, before I did not set the id-token and contents permissions.
 
-![alt text](<Screenshot (111).png>)
+![alt text](<images/Screenshot (111).png>)
 
 Solution:
 
@@ -146,3 +146,7 @@ permissions:
   id-token: write
   contents: read
 
+Error 2: fider/app/pkg/env was being ignored by .gitignore. 
+
+- I previously had added boilerplate in .gitignore. 
+- The solution was to add a leading / to env in .gitignore to make it /env/, which would ignore the root env.
