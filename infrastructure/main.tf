@@ -18,6 +18,10 @@ module "ecr" {
   source = "./modules/ecr"
 }
 
+module "github-oidc" {
+  source = "./modules/github-oidc"
+}
+
 module "ecs" {
   source = "./modules/ecs"
 
