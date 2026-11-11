@@ -6,6 +6,11 @@ on:
 jobs:
   Explore-GitHub-Actions:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
     steps:
       - name: Check out repository code
         uses: actions/checkout@v6

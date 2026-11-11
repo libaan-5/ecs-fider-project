@@ -133,3 +133,16 @@ To save time, I ran: `terraform apply -target=module.github-oidc`
 and then: `terraform output github_actions_role_arn`
 
 I copied the arn output as a repository secret on my GitHub repo, and I referenced that arn as secrets.AWS_ROLE_ARN in deploy.yml
+
+Error 1: Credentials could not be loaded, please check your action inputs: Could not load credentials from any providers
+
+In deploy.yml, before I did not set the id-token and contents permissions.
+
+![alt text](<Screenshot (111).png>)
+
+Solution:
+
+permissions:
+  id-token: write
+  contents: read
+
