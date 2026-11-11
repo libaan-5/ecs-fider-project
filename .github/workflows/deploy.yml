@@ -1,8 +1,8 @@
 name: Run Docker Image using GitHub Actions
 run-name: ${{ github.actor }} is attempting to run the docker image.
-on: 
-    workflow_dispatch:
-    push:
+on:
+  workflow_dispatch:
+  push:
 jobs:
   Explore-GitHub-Actions:
     runs-on: ubuntu-latest
@@ -17,7 +17,19 @@ jobs:
           aws-region: eu-west-2
 
       - name: Build the image
-        run: docker build -t hello-flask .
-       
-      - name: Tag docker image  
-        run: docker tag hello-flask libaano/hello-flask-cd:latest
+        run: docker build -t \
+          463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:${{ github.sha }} .
+
+      - name: Tag docker image
+        run: |
+
+          docker tag 463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:${{ github.sha }} \
+          463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:latest
+
+      - name: Push docker image
+        run: |
+          docker push \
+            463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:${{ github.sha }} 
+
+           docker push \
+            463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:latest
