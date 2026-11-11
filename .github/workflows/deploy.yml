@@ -22,12 +22,12 @@ jobs:
           aws-region: eu-west-2
 
       - name: Build the image
-        run: docker build -t \
+        run: |
+          docker build -t \
           463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:${{ github.sha }} .
 
       - name: Tag docker image
         run: |
-
           docker tag 463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:${{ github.sha }} \
           463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:latest
 
