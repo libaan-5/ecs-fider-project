@@ -31,6 +31,11 @@ jobs:
           docker tag 463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:${{ github.sha }} \
           463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:latest
 
+      - name: Log in to ECR
+        run: |
+          aws ecr get-login-password --region eu-west-2 | \
+          docker login --username AWS --password-stdin 463256610751.dkr.ecr.eu-west-2.amazonaws.com
+
       - name: Push docker image
         run: |
           docker push \
