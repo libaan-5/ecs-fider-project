@@ -1,0 +1,23 @@
+name: Run Docker Image using GitHub Actions
+run-name: ${{ github.actor }} is attempting to run the docker image.
+on: 
+    workflow_dispatch:
+    push:
+jobs:
+  Explore-GitHub-Actions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v6
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: eu-west-2
+
+      - name: Build the image
+        run: docker build -t hello-flask .
+       
+      - name: Tag docker image  
+        run: docker tag hello-flask libaano/hello-flask-cd:latest
