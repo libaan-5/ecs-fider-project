@@ -122,3 +122,14 @@ Installed the AWS CLI so I could upload the image to ECR via the terminal (befor
 Pushed the image, and made sure that my AWS credentials were linked to the CLI using `aws configure`.
 
 [This is the reason](https://stackoverflow.com/questions/77207485/why-are-there-extra-untagged-images-in-amazon-ecr-after-doing-docker-push) why 3 images were displayed in the repo.
+
+# CI/CD
+
+(More info in CI/CD column in GitHub projects)
+
+I decided to add the IAM role ARN to GitHub secrets.
+
+To save time, I ran: `terraform apply -target=module.github-oidc` 
+and then: `terraform output github_actions_role_arn`
+
+I copied the arn output as a repository secret on my GitHub repo, and I referenced that arn as secrets.AWS_ROLE_ARN in deploy.yml
