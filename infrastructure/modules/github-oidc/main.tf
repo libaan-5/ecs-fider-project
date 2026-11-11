@@ -15,7 +15,7 @@ resource "aws_iam_role" "actions_to_aws_role" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-            "token.actions.githubusercontent.com:sub" = "repo:libaan-5/ecs-project:ref:refs/heads/main"
+            "token.actions.githubusercontent.com:sub" = "repo:libaan-5@148897102/ecs-project@1359531802:ref:refs/heads/main"
           }
         }
       },
