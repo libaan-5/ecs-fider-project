@@ -122,3 +122,24 @@ resource "aws_iam_role_policy_attachment" "backend_s3_attachment_policy" {
   role       = aws_iam_role.githubOIDC_role.name
   policy_arn = aws_iam_policy.backend_s3_policy.arn
 }
+
+data "aws_iam_policy_document" "describe_az" {
+  statement {
+    effect = "Allow"
+    actions = [
+      "ec2:DescribeAvailabilityZones"
+    ]
+
+    resources = ["*"]
+  }
+}
+
+resource "aws_iam_policy" "describe_az_policy" {
+  name   = "describe_az_policy"
+  policy = data.aws_iam_policy_document.describe_az.json
+}
+
+resource "aws_iam_role_policy_attachment" "describe_az_attachment_policy" {
+  role       = aws_iam_role.githubOIDC_role.name
+  policy_arn = aws_iam_policy.describe_az_policy.arn
+}
