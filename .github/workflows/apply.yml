@@ -3,7 +3,7 @@ run-name: ${{ github.actor }} is attempting to provision the terraform infrastru
 on:
   workflow_dispatch:
 jobs:
-  Destroy-Infrastructure:
+  Apply-Infrastructure:
     runs-on: ubuntu-latest
 
     permissions:
