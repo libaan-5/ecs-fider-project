@@ -7,6 +7,10 @@ jobs:
   Apply-Infrastructure:
     runs-on: ubuntu-latest
 
+    defaults:
+        run:
+            working-directory: ./infrastructure
+
     permissions:
       contents: read
       id-token: write
