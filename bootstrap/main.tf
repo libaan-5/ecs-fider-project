@@ -75,7 +75,7 @@ data "aws_iam_policy_document" "backend_s3" {
       "s3:ListBucket"
     ]
 
-    resources = ["arn:aws:s3:::remote-backend-bucket"]
+    resources = ["arn:aws:s3:::libaan-ecs-terraform-state-463256610751"]
 
     condition {
       test     = "StringEquals"
@@ -95,7 +95,7 @@ data "aws_iam_policy_document" "backend_s3" {
     ]
 
     resources = [
-      "arn:aws:s3:::remote-backend-bucket/ecs-project/infrastructure/terraform.tfstate"
+      "arn:aws:s3:::libaan-ecs-terraform-state-463256610751/ecs-project/infrastructure/terraform.tfstate"
     ]
   }
 
@@ -108,7 +108,7 @@ data "aws_iam_policy_document" "backend_s3" {
     ]
 
     resources = [
-        "arn:aws:s3:::remote-backend-bucket/ecs-project/infrastructure/terraform.tfstate.tflock"
+        "arn:aws:s3:::libaan-ecs-terraform-state-463256610751/ecs-project/infrastructure/terraform.tfstate.tflock"
     ]
   }
 }

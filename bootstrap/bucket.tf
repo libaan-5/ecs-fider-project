@@ -1,3 +1,3 @@
 resource "aws_s3_bucket" "terraform_state" {
-  bucket = "remote-backend-bucket"
+  bucket = "libaan-ecs-terraform-state-463256610751"
 }
