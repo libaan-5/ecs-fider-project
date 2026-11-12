@@ -68,16 +68,6 @@ resource "aws_iam_role_policy_attachment" "actions_to_aws_attachment" {
   policy_arn = aws_iam_policy.actions_to_ecr_attachment_policy.arn
 }
 
-terraform {
-  backend "s3" {
-    bucket       = "REMOTE-BACKEND-BUCKET"
-    key          = "ecs-project/infrastructure/terraform.tfstate"
-    region       = "eu-west-2"
-    encrypt      = true
-    use_lockfile = true
-  }
-}
-
 data "aws_iam_policy_document" "backend_s3" {
   statement {
     effect = "Allow"
