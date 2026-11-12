@@ -38,5 +38,10 @@ jobs:
         run: terraform fmt -check -recursive
 
       - name: Run terraform apply
+        env: 
+            cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+            JWT_SECRET: ${{ secrets.JWT_SECRET }}
         run: terraform apply -auto-approve
+        
 
