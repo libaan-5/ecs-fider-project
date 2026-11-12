@@ -39,9 +39,9 @@ jobs:
 
       - name: Run terraform apply
         env: 
-            cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-            DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-            JWT_SECRET: ${{ secrets.JWT_SECRET }}
+            TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            TF_VAR_DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+            TF_VAR_JWT_SECRET: ${{ secrets.JWT_SECRET }}
         run: terraform apply -auto-approve
         
 
