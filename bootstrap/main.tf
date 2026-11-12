@@ -1,4 +1,4 @@
-resource "aws_iam_role" "actions_to_aws_role" {
+resource "aws_iam_role" "githubOIDC_role" {
   name = "githubOIDC_role"
 
   # Terraform's "jsonencode" function converts a
@@ -64,6 +64,71 @@ resource "aws_iam_policy" "actions_to_ecr_attachment_policy" {
 }
 
 resource "aws_iam_role_policy_attachment" "actions_to_aws_attachment" {
-  role       = aws_iam_role.actions_to_aws_role.name
+  role       = aws_iam_role.githubOIDC_role.name
   policy_arn = aws_iam_policy.actions_to_ecr_attachment_policy.arn
+}
+
+terraform {
+  backend "s3" {
+    bucket       = "REMOTE-BACKEND-BUCKET"
+    key          = "ecs-project/infrastructure/terraform.tfstate"
+    region       = "eu-west-2"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+
+data "aws_iam_policy_document" "backend_s3" {
+  statement {
+    effect = "Allow"
+    actions = [
+      "s3:ListBucket"
+    ]
+
+    resources = ["arn:aws:s3:::REMOTE-BACKEND-BUCKET"]
+
+    condition {
+      test     = "StringEquals"
+      variable = "s3:prefix"
+
+      values = [
+        "ecs-project/infrastructure/terraform.tfstate" 
+      ]
+    }
+  }
+
+  statement {
+    effect = "Allow"
+    actions = [
+      "s3:GetObject", 
+      "s3:PutObject"
+    ]
+
+    resources = [
+      "arn:aws:s3:::REMOTE-BACKEND-BUCKET/ecs-project/infrastructure/terraform.tfstate"
+    ]
+  }
+
+  statement {
+    effect = "Allow"
+    actions = [
+        "s3:GetObject", 
+        "s3:PutObject",
+        "s3:DeleteObject"
+    ]
+
+    resources = [
+        "arn:aws:s3:::REMOTE-BACKEND-BUCKET/ecs-project/infrastructure/terraform.tfstate.tflock"
+    ]
+  }
+}
+
+resource "aws_iam_policy" "backend_s3_policy" {
+  name   = "backend_s3_policy"
+  policy = data.aws_iam_policy_document.backend_s3.json
+}
+
+resource "aws_iam_role_policy_attachment" "backend_s3_attachment_policy" {
+  role       = aws_iam_role.githubOIDC_role.name
+  policy_arn = aws_iam_policy.backend_s3_policy.arn
 }
