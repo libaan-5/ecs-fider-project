@@ -1,6 +1,6 @@
 terraform {
   backend "s3" {
-    bucket       = "REMOTE-BACKEND-BUCKET"
+    bucket       = "remote-backend-bucket"
     key          = "ecs-project/infrastructure/terraform.tfstate"
     region       = "eu-west-2"
     encrypt      = true

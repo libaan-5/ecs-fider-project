@@ -1,3 +1,3 @@
 resource "aws_s3_bucket" "terraform_state" {
-  bucket = "REMOTE-BACKEND-BUCKET"
+  bucket = "remote-backend-bucket"
 }
