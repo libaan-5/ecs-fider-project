@@ -2,7 +2,6 @@ name: Run Docker Image using GitHub Actions
 run-name: ${{ github.actor }} is attempting to run the docker image.
 on:
   workflow_dispatch:
-  push:
 jobs:
   Explore-GitHub-Actions:
     runs-on: ubuntu-latest
