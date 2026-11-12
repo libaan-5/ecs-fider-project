@@ -1,5 +1,5 @@
 name: Run Terraform destroy 
-run-name: ${{ github.actor }} is attempting to run the docker image.
+run-name: ${{ github.actor }} is attempting to destroy the terraform infrastructure.
 on:
   workflow_dispatch:
 jobs:
