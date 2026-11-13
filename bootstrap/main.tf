@@ -141,7 +141,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     actions = [
       "acm:RequestCertificate",
       "acm:DeleteCertificate",
-      "acm:DescribeCertificate"
+      "acm:DescribeCertificate",
+      "acm:ListTagsForCertificate"
     ]
 
     resources = [
@@ -154,7 +155,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     effect = "Allow"
     actions = [
       "ecr:CreateRepository",
-      "ecr:DescribeRepositories"
+      "ecr:DescribeRepositories",
+      "ecr:ListTagsForResource"
     ]
 
     resources = ["arn:aws:ecr:eu-west-2:463256610751:repository/ecs_fider_repo"]
@@ -176,7 +178,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     effect = "Allow"
     actions = [
       "logs:CreateLogGroup",
-      "logs:DescribeLogGroup"
+      "logs:DescribeLogGroup",
+      "logs:DescribeLogGroups"
     ]
 
     resources = [
@@ -190,7 +193,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     effect = "Allow"
     actions = [
       "iam:CreateRole",
-      "iam:GetRole"
+      "iam:GetRole",
+      "iam:ListRolePolicies"
     ]
 
     resources = ["arn:aws:iam::463256610751:role/ecsTaskExecutionRole-main"]
@@ -212,6 +216,7 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     effect = "Allow"
     actions = [
       "ec2:AllocateAddress",
+      "ec2:DescribeAddresses",
       "ec2:DescribeAddresses"
     ]
 
@@ -225,7 +230,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "s3:CreateBucket",
       "s3:DeleteBucket",
       "s3:ListBucket",
-      "s3:GetBucketPolicy"
+      "s3:GetBucketPolicy",
+      "s3:GetBucketAcl"
     ]
 
     resources = ["arn:aws:s3:::ecs-alb-access-logss-libaan-2026"]
