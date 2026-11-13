@@ -178,13 +178,13 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     effect = "Allow"
     actions = [
       "logs:CreateLogGroup",
-      "logs:DescribeLogGroup",
-      "logs:DescribeLogGroups"
+      "logs:DescribeLogGroup"
     ]
 
     resources = [
       "arn:aws:logs:eu-west-2:463256610751:log-group:fider",
-      "arn:aws:logs:eu-west-2:463256610751:log-group::log-stream"
+      "arn:aws:logs:eu-west-2:463256610751:log-group::log-stream",
+      "*"
     ]
   }
 
@@ -218,6 +218,7 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     actions = [
       "ec2:AllocateAddress",
       "ec2:DescribeAddresses",
+      "ec2:DescribeAddressesAttribute"
     ]
 
     resources = [
@@ -235,7 +236,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "s3:ListBucket",
       "s3:GetBucketPolicy",
       "s3:GetBucketAcl",
-      "s3:GetBucketCORS"
+      "s3:GetBucketCORS",
+      "s3:GetBucketWebsite"
     ]
 
     resources = ["arn:aws:s3:::ecs-alb-access-logss-libaan-2026"]
