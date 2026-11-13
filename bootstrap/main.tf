@@ -244,7 +244,13 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "s3:GetAccelerateConfiguration",
       "s3:GetBucketRequestPayment",
       "s3:GetBucketLogging",
-      "s3:GetLifecycleConfiguration"
+      "s3:GetLifecycleConfiguration",
+      "s3:GetReplicationConfiguration",
+      "s3:PutLifecycleConfiguration",
+      "s3:DeleteBucketPolicy",
+      "s3:PutBucketTagging",
+      "s3:DeleteBucketWebsite",
+      "s3:*"
     ]
 
     resources = ["arn:aws:s3:::ecs-alb-access-logss-libaan-2026"]
