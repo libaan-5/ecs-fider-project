@@ -243,7 +243,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "s3:GetBucketVersioning",
       "s3:GetAccelerateConfiguration",
       "s3:GetBucketRequestPayment",
-      "s3:GetBucketLogging"
+      "s3:GetBucketLogging",
+      "s3:GetLifecycleConfiguration"
     ]
 
     resources = ["arn:aws:s3:::ecs-alb-access-logss-libaan-2026"]
