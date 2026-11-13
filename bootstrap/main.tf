@@ -201,7 +201,9 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "iam:GetRole",
       "iam:ListRolePolicies",
       "iam:ListAttachedRolePolicies",
-      "iam:ListInstanceProfilesForRole"
+      "iam:ListInstanceProfilesForRole",
+      "iam:DeleteRole",
+      "iam:*"
     ]
 
     resources = ["arn:aws:iam::463256610751:role/ecsTaskExecutionRole-main"]
@@ -213,7 +215,10 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     actions = [
       "ec2:CreateVpc",
       "ec2:CreateTags",
-      "ec2:DescribeVpcs"
+      "ec2:DescribeVpcs",
+      "ec2:DescribeVpcAttribute",
+      "ec2:DeleteVpc",
+      "ec2:*"
     ]
 
     resources = [
@@ -237,6 +242,41 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "*"
     ]
   }
+
+   # ALLOCATE AND DESCRIBE ELASTIC IP
+  statement {
+    effect = "Allow"
+    actions = [
+      "rds:CreateDBSubnetGroup",
+      "*"
+    ]
+
+    resources = [
+      "arn:aws:rds:eu-west-2:463256610751:subgrp:fider-db-subnet-group",
+      "*"
+    ]
+  }
+
+  statement {
+    effect = "Allow"
+    actions = [
+      "elasticloadbalancing:DescribeLoadBalancers",
+      "*"
+    ]
+
+    resources = ["*"]
+  }
+
+  statement {
+    effect = "Allow"
+    actions = [
+      "elasticloadbalancing:DescribeTargetGroups",
+      "*"
+    ]
+
+    resources = ["*"]
+  }
+
 
   # S3 (ALB)
   statement {
@@ -263,6 +303,13 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     ]
 
     resources = ["arn:aws:s3:::ecs-alb-access-logss-libaan-2026"]
+  }
+
+  statement {
+    effect = "Allow"
+    actions = ["elasticloadbalancing:DescribeTargetGroups "]
+
+    resources = ["*"]
   }
 }
 
