@@ -194,7 +194,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     actions = [
       "iam:CreateRole",
       "iam:GetRole",
-      "iam:ListRolePolicies"
+      "iam:ListRolePolicies",
+      "iam:ListAttachedRolePolicies"
     ]
 
     resources = ["arn:aws:iam::463256610751:role/ecsTaskExecutionRole-main"]
@@ -211,16 +212,18 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     resources = ["arn:aws:ec2:eu-west-2:463256610751:vpc/*"]
   }
 
-  # ALLOCATE ELASTIC IP
+  # ALLOCATE AND DESCRIBE ELASTIC IP
   statement {
     effect = "Allow"
     actions = [
       "ec2:AllocateAddress",
       "ec2:DescribeAddresses",
-      "ec2:DescribeAddresses"
     ]
 
-    resources = ["arn:aws:ec2:eu-west-2:463256610751:elastic-ip/*"]
+    resources = [
+      "arn:aws:ec2:eu-west-2:463256610751:elastic-ip/*",
+      "*"
+    ]
   }
 
   # S3 (ALB)
@@ -231,7 +234,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "s3:DeleteBucket",
       "s3:ListBucket",
       "s3:GetBucketPolicy",
-      "s3:GetBucketAcl"
+      "s3:GetBucketAcl",
+      "s3:GetBucketCORS"
     ]
 
     resources = ["arn:aws:s3:::ecs-alb-access-logss-libaan-2026"]
