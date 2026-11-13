@@ -179,7 +179,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     actions = [
       "logs:CreateLogGroup",
       "logs:DescribeLogGroup",
-      "logs:DescribeLogGroups"
+      "logs:DescribeLogGroups",
+      "logs:ListTagsForResource"
     ]
 
     resources = [
@@ -239,7 +240,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "s3:GetBucketAcl",
       "s3:GetBucketCORS",
       "s3:GetBucketWebsite",
-      "s3:GetBucketVersioning"
+      "s3:GetBucketVersioning",
+      "s3:GetAccelerateConfiguration"
     ]
 
     resources = ["arn:aws:s3:::ecs-alb-access-logss-libaan-2026"]
