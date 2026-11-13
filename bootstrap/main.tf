@@ -178,7 +178,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     effect = "Allow"
     actions = [
       "logs:CreateLogGroup",
-      "logs:DescribeLogGroup"
+      "logs:DescribeLogGroup",
+      "logs:DescribeLogGroups"
     ]
 
     resources = [
@@ -237,7 +238,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "s3:GetBucketPolicy",
       "s3:GetBucketAcl",
       "s3:GetBucketCORS",
-      "s3:GetBucketWebsite"
+      "s3:GetBucketWebsite",
+      "s3:GetBucketVersioning"
     ]
 
     resources = ["arn:aws:s3:::ecs-alb-access-logss-libaan-2026"]
@@ -252,181 +254,4 @@ resource "aws_iam_policy" "github_actions_permissions_policy" {
 resource "aws_iam_role_policy_attachment" "github_actions_permissions_attachment" {
   role       = aws_iam_role.githubOIDC_role.name
   policy_arn = aws_iam_policy.github_actions_permissions_policy.arn
-}
-
-data "aws_iam_policy_document" "acm_request_certificate" {
-  statement {
-    effect = "Allow"
-    actions = [
-      "acm:RequestCertificate"
-    ]
-
-    resources = ["arn:aws:acm:eu-west-2:463256610751:certificate/*"]
-  }
-}
-
-data "aws_iam_policy_document" "ecr_create_repo" {
-  statement {
-    effect = "Allow"
-    actions = [
-      "ecr:CreateRepository"
-    ]
-
-    resources = ["arn:aws:ecr:eu-west-2:463256610751:repository/ecs_fider_repo"]
-  }
-}
-
-data "aws_iam_policy_document" "ecs_create_cluster" {
-  statement {
-    effect = "Allow"
-    actions = [
-      "ecs:CreateCluster"
-    ]
-
-    resources = ["arn:aws:ecs:eu-west-2:463256610751:cluster/fider-cluster"]
-  }
-}
-
-data "aws_iam_policy_document" "cloudwatch_create_logs" {
-  statement {
-    effect = "Allow"
-    actions = [
-      "logs:CreateLogGroup"
-    ]
-
-    resources = ["arn:aws:logs:eu-west-2:463256610751:log-group:fider"]
-  }
-}
-
-data "aws_iam_policy_document" "create_ecs_task_execution_role" {
-  statement {
-    effect = "Allow"
-    actions = [
-      "iam:CreateRole"
-    ]
-
-    resources = ["arn:aws:iam::463256610751:role/ecsTaskExecutionRole-main"]
-  }
-}
-
-data "aws_iam_policy_document" "create_vpc" {
-  statement {
-    effect = "Allow"
-    actions = [
-      "ec2:CreateVpc"
-    ]
-
-    resources = ["arn:aws:ec2:eu-west-2:463256610751:vpc/*"]
-  }
-}
-
-data "aws_iam_policy_document" "ec2_allocate_address" {
-  statement {
-    effect = "Allow"
-    actions = [
-      "ec2:AllocateAddress"
-    ]
-
-    resources = ["arn:aws:ec2:eu-west-2:463256610751:elastic-ip/*"]
-  }
-}
-
-data "aws_iam_policy_document" "alb_s3_bucket" {
-  statement {
-    effect = "Allow"
-    actions = [
-      "s3:CreateBucket"
-    ]
-
-    resources = ["arn:aws:s3:::ecs-alb-access-logss-libaan-2026"]
-  }
-}
-
-
-# ACM
-resource "aws_iam_policy" "acm_request_certificate" {
-  name   = "acm-request-certificate"
-  policy = data.aws_iam_policy_document.acm_request_certificate.json
-}
-
-resource "aws_iam_role_policy_attachment" "acm_request_certificate" {
-  role       = aws_iam_role.githubOIDC_role.name
-  policy_arn = aws_iam_policy.acm_request_certificate.arn
-}
-
-# ECR
-resource "aws_iam_policy" "ecr_create_repo" {
-  name   = "ecr-create-repo"
-  policy = data.aws_iam_policy_document.ecr_create_repo.json
-}
-
-resource "aws_iam_role_policy_attachment" "ecr_create_repo" {
-  role       = aws_iam_role.githubOIDC_role.name
-  policy_arn = aws_iam_policy.ecr_create_repo.arn
-}
-
-# ECS
-resource "aws_iam_policy" "ecs_create_cluster" {
-  name   = "ecs-create-cluster"
-  policy = data.aws_iam_policy_document.ecs_create_cluster.json
-}
-
-resource "aws_iam_role_policy_attachment" "ecs_create_cluster" {
-  role       = aws_iam_role.githubOIDC_role.name
-  policy_arn = aws_iam_policy.ecs_create_cluster.arn
-}
-
-# CloudWatch Logs
-resource "aws_iam_policy" "cloudwatch_create_logs" {
-  name   = "cloudwatch-create-logs"
-  policy = data.aws_iam_policy_document.cloudwatch_create_logs.json
-}
-
-resource "aws_iam_role_policy_attachment" "cloudwatch_create_logs" {
-  role       = aws_iam_role.githubOIDC_role.name
-  policy_arn = aws_iam_policy.cloudwatch_create_logs.arn
-}
-
-# IAM
-resource "aws_iam_policy" "create_ecs_task_execution_role" {
-  name   = "create-ecs-task-execution-role"
-  policy = data.aws_iam_policy_document.create_ecs_task_execution_role.json
-}
-
-resource "aws_iam_role_policy_attachment" "create_ecs_task_execution_role" {
-  role       = aws_iam_role.githubOIDC_role.name
-  policy_arn = aws_iam_policy.create_ecs_task_execution_role.arn
-}
-
-# VPC
-resource "aws_iam_policy" "create_vpc" {
-  name   = "create-vpc"
-  policy = data.aws_iam_policy_document.create_vpc.json
-}
-
-resource "aws_iam_role_policy_attachment" "create_vpc" {
-  role       = aws_iam_role.githubOIDC_role.name
-  policy_arn = aws_iam_policy.create_vpc.arn
-}
-
-# Elastic IP
-resource "aws_iam_policy" "ec2_allocate_address" {
-  name   = "ec2-allocate-address"
-  policy = data.aws_iam_policy_document.ec2_allocate_address.json
-}
-
-resource "aws_iam_role_policy_attachment" "ec2_allocate_address" {
-  role       = aws_iam_role.githubOIDC_role.name
-  policy_arn = aws_iam_policy.ec2_allocate_address.arn
-}
-
-# ALB S3 bucket
-resource "aws_iam_policy" "alb_s3_bucket" {
-  name   = "alb-s3-bucket"
-  policy = data.aws_iam_policy_document.alb_s3_bucket.json
-}
-
-resource "aws_iam_role_policy_attachment" "alb_s3_bucket" {
-  role       = aws_iam_role.githubOIDC_role.name
-  policy_arn = aws_iam_policy.alb_s3_bucket.arn
 }
