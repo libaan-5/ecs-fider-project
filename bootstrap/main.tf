@@ -140,17 +140,21 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     effect = "Allow"
     actions = [
       "acm:RequestCertificate",
-      "acm:DeleteCertificate"
+      "acm:DeleteCertificate",
+      "acm:DescribeCertificate"
     ]
 
-    resources = ["arn:aws:acm:eu-west-2:463256610751:certificate/*"]
+    resources = [
+      "arn:aws:acm:eu-west-2:463256610751:certificate/*",
+      "arn:aws:acm:eu-west-2:463256610751:certificate/1ecb871a-40ed-43a0-9551-73ced78c2721"]
   }
 
   # CREATE ECR REPO
   statement {
     effect = "Allow"
     actions = [
-      "ecr:CreateRepository"
+      "ecr:CreateRepository",
+      "ecr:DescribeRepositories"
     ]
 
     resources = ["arn:aws:ecr:eu-west-2:463256610751:repository/ecs_fider_repo"]
@@ -160,7 +164,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
   statement {
     effect = "Allow"
     actions = [
-      "ecs:CreateCluster"
+      "ecs:CreateCluster",
+      "ecs:DescribeClusters"
     ]
 
     resources = ["arn:aws:ecs:eu-west-2:463256610751:cluster/fider-cluster"]
@@ -170,17 +175,22 @@ data "aws_iam_policy_document" "github_actions_permissions" {
   statement {
     effect = "Allow"
     actions = [
-      "logs:CreateLogGroup"
+      "logs:CreateLogGroup",
+      "logs:DescribeLogGroup"
     ]
 
-    resources = ["arn:aws:logs:eu-west-2:463256610751:log-group:fider"]
+    resources = [
+      "arn:aws:logs:eu-west-2:463256610751:log-group:fider",
+      "arn:aws:logs:eu-west-2:463256610751:log-group::log-stream"
+    ]
   }
 
   # CREATE ECS TASK EXECUTION ROLE
   statement {
     effect = "Allow"
     actions = [
-      "iam:CreateRole"
+      "iam:CreateRole",
+      "iam:GetRole"
     ]
 
     resources = ["arn:aws:iam::463256610751:role/ecsTaskExecutionRole-main"]
@@ -190,7 +200,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
   statement {
     effect = "Allow"
     actions = [
-      "ec2:CreateVpc"
+      "ec2:CreateVpc",
+      "ec2:CreateTags"
     ]
 
     resources = ["arn:aws:ec2:eu-west-2:463256610751:vpc/*"]
@@ -200,7 +211,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
   statement {
     effect = "Allow"
     actions = [
-      "ec2:AllocateAddress"
+      "ec2:AllocateAddress",
+      "ec2:DescribeAddresses"
     ]
 
     resources = ["arn:aws:ec2:eu-west-2:463256610751:elastic-ip/*"]
@@ -212,7 +224,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     actions = [
       "s3:CreateBucket",
       "s3:DeleteBucket",
-      "s3:ListBucket"
+      "s3:ListBucket",
+      "s3:GetBucketPolicy"
     ]
 
     resources = ["arn:aws:s3:::ecs-alb-access-logss-libaan-2026"]
