@@ -123,7 +123,9 @@ resource "aws_iam_role_policy_attachment" "backend_s3_attachment_policy" {
   policy_arn = aws_iam_policy.backend_s3_policy.arn
 }
 
-data "aws_iam_policy_document" "describe_az" {
+# 
+data "aws_iam_policy_document" "github_actions_permissions" {
+  # EC2 (describe_az)
   statement {
     effect = "Allow"
     actions = [
@@ -132,16 +134,99 @@ data "aws_iam_policy_document" "describe_az" {
 
     resources = ["*"]
   }
+
+  # CREATE ACM CERT
+  statement {
+    effect = "Allow"
+    actions = [
+      "acm:RequestCertificate",
+      "acm:DeleteCertificate"
+    ]
+
+    resources = ["arn:aws:acm:eu-west-2:463256610751:certificate/*"]
+  }
+
+  # CREATE ECR REPO
+  statement {
+    effect = "Allow"
+    actions = [
+      "ecr:CreateRepository"
+    ]
+
+    resources = ["arn:aws:ecr:eu-west-2:463256610751:repository/ecs_fider_repo"]
+  }
+
+  # CREATE ECS CLUSTER
+  statement {
+    effect = "Allow"
+    actions = [
+      "ecs:CreateCluster"
+    ]
+
+    resources = ["arn:aws:ecs:eu-west-2:463256610751:cluster/fider-cluster"]
+  }
+
+  # CREATE CLOUDWATCH LOGS
+  statement {
+    effect = "Allow"
+    actions = [
+      "logs:CreateLogGroup"
+    ]
+
+    resources = ["arn:aws:logs:eu-west-2:463256610751:log-group:fider"]
+  }
+
+  # CREATE ECS TASK EXECUTION ROLE
+  statement {
+    effect = "Allow"
+    actions = [
+      "iam:CreateRole"
+    ]
+
+    resources = ["arn:aws:iam::463256610751:role/ecsTaskExecutionRole-main"]
+  }
+
+  # CREATE VPC
+  statement {
+    effect = "Allow"
+    actions = [
+      "ec2:CreateVpc"
+    ]
+
+    resources = ["arn:aws:ec2:eu-west-2:463256610751:vpc/*"]
+  }
+
+  # ALLOCATE ELASTIC IP
+  statement {
+    effect = "Allow"
+    actions = [
+      "ec2:AllocateAddress"
+    ]
+
+    resources = ["arn:aws:ec2:eu-west-2:463256610751:elastic-ip/*"]
+  }
+
+  # S3 (ALB)
+  statement {
+    effect = "Allow"
+    actions = [
+      "s3:CreateBucket",
+      "s3:DeleteBucket",
+      "s3:ListBucket"
+    ]
+
+    resources = ["arn:aws:s3:::ecs-alb-access-logss-libaan-2026"]
+  }
 }
 
-resource "aws_iam_policy" "describe_az_policy" {
-  name   = "describe_az_policy"
-  policy = data.aws_iam_policy_document.describe_az.json
+resource "aws_iam_policy" "github_actions_permissions_policy" {
+  name   = "github_actions_permissions_policy"
+  policy = data.aws_iam_policy_document.github_actions_permissions.json
 }
 
-resource "aws_iam_role_policy_attachment" "describe_az_attachment_policy" {
+resource "aws_iam_role_policy_attachment" "github_actions_permissions_attachment" {
   role       = aws_iam_role.githubOIDC_role.name
-  policy_arn = aws_iam_policy.describe_az_policy.arn
+  policy_arn = aws_iam_policy.github_actions_permissions_policy.arn
 }
 
 data "aws_iam_policy_document" "acm_request_certificate" {
