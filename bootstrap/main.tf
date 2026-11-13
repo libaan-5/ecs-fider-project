@@ -156,7 +156,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     actions = [
       "ecr:CreateRepository",
       "ecr:DescribeRepositories",
-      "ecr:ListTagsForResource"
+      "ecr:ListTagsForResource",
+      "ecr:DeleteRepository"
     ]
 
     resources = ["arn:aws:ecr:eu-west-2:463256610751:repository/ecs_fider_repo"]
@@ -167,7 +168,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     effect = "Allow"
     actions = [
       "ecs:CreateCluster",
-      "ecs:DescribeClusters"
+      "ecs:DescribeClusters",
+      "ecs:DeleteCluster"
     ]
 
     resources = ["arn:aws:ecs:eu-west-2:463256610751:cluster/fider-cluster"]
@@ -180,7 +182,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "logs:CreateLogGroup",
       "logs:DescribeLogGroup",
       "logs:DescribeLogGroups",
-      "logs:ListTagsForResource"
+      "logs:ListTagsForResource",
+      "logs:DeleteLogGroup"
     ]
 
     resources = [
@@ -197,7 +200,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "iam:CreateRole",
       "iam:GetRole",
       "iam:ListRolePolicies",
-      "iam:ListAttachedRolePolicies"
+      "iam:ListAttachedRolePolicies",
+      "iam:ListInstanceProfilesForRole"
     ]
 
     resources = ["arn:aws:iam::463256610751:role/ecsTaskExecutionRole-main"]
@@ -208,7 +212,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     effect = "Allow"
     actions = [
       "ec2:CreateVpc",
-      "ec2:CreateTags"
+      "ec2:CreateTags",
+      "ec2:DescribeVpcs"
     ]
 
     resources = ["arn:aws:ec2:eu-west-2:463256610751:vpc/*"]
@@ -220,7 +225,8 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     actions = [
       "ec2:AllocateAddress",
       "ec2:DescribeAddresses",
-      "ec2:DescribeAddressesAttribute"
+      "ec2:DescribeAddressesAttribute",
+      "ec2:ReleaseAddress"
     ]
 
     resources = [
