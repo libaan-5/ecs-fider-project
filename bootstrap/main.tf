@@ -216,7 +216,10 @@ data "aws_iam_policy_document" "github_actions_permissions" {
       "ec2:DescribeVpcs"
     ]
 
-    resources = ["arn:aws:ec2:eu-west-2:463256610751:vpc/*"]
+    resources = [
+      "arn:aws:ec2:eu-west-2:463256610751:vpc/*",
+      "*"
+      ]
   }
 
   # ALLOCATE AND DESCRIBE ELASTIC IP
