@@ -34,5 +34,7 @@ jobs:
       - name: Destroy the infrastructure
         env: 
             TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            TF_VAR_db_password: ${{ secrets.DB_PASSWORD }}
+            TF_VAR_jwt_secret: ${{ secrets.JWT_SECRET }}
         run: terraform destroy -auto-approve
 

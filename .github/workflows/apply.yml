@@ -2,7 +2,6 @@ name: Run Terraform apply
 run-name: ${{ github.actor }} is attempting to provision the terraform infrastructure.
 on:
   workflow_dispatch:
-  push:
 jobs:
   Apply-Infrastructure:
     runs-on: ubuntu-latest
