@@ -127,3 +127,5 @@ Vagrantfile.local
 *.sublime-project
 *.sublime-workspace
 .editorconfig
+
+ecs notes.md
