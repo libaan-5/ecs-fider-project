@@ -1,46 +1,42 @@
 # AWS ECS Fargate Project using Fider application
 
-## What is Fider?
+### Table of Contents
+
+1. Project Overview
+2. Application Demo
+3. Project Setup
+4. Development Process
+5. Project Structure
+6. Pipeline Screenshots
+
+## 1. Project Overview
+
+What is Fider?
 
 Fider is a 
 
 I chose Fider as my application because it requires a database and I wanted to challenge myself and deploy it regardless of that constraint.
 
-## Why ECS Fargate over ECS EC2?
+## 1a. Why ECS Fargate over ECS EC2?
 
 I decided to go with Fargate since I wanted to avoid the additional complexity of managing servers and focus on deploying and running my application.
 
-# Why not a normal VM or a free deploy like Vercel or Netlify ?
+# 1b. Why not a normal VM or a free deploy like Vercel or Netlify ?
 
 - VM’s / free-deploy platforms abstract away most of the AWS components I wanted to implement in this project. 
 - Additionally, VM’s are not light-weight like docker containers as they contain a seperate guest OS, pushing docker containers to AWS ECR is faster and more efficient as they’re lighter as they use the host OS.
 - **Finally, they dont provide me with the same scaling flexibility that AWS Auto Scaling Groups do.**
 
-## How many users / how many do I expect?
+## 1c. How many users / how many do I expect?
 
 This is a demo portfolio project, expected to serve single digit users but its built to handle large amounts of traffic via the ALB. 
 
-## How I ran it
+### 2. Application Demo
 
-1. Deploy the bootstrap configuration on AWS:
+Clips of the app being ran.
+HTTPS visible in the browser.
 
-`cd bootsrap
-terraform apply`
-
-2. After the bootstrap config is up, run the GitHub Actions 'deploy' pipeline to push the Docker image to AWS ECR.
-
-3. After, run the the GitHub Actions 'apply' pipeline, which will provision the Fider applications infrastructure.
-
-[IMPORTANT] Do not cancel a pipeline run while `terraform apply` or `terraform destroy` is running. It can leave AWS resources untracked by the Terraform state and leave the state locked.
-
-4. Visited the domain `app.libaanolow.co.uk` (currently not up to avoid incurring costs).
-
-### Dependencies
-
-* AWS account
-* Domain (I used a domain from Cloudflare)
-
-### Architecture Diagram
+### 2. Architecture Diagram
 
 ![alt text](<images/Screenshot (117).png>)
 
@@ -59,8 +55,31 @@ Limited through AWS free tier:
 
 I was unable to place a standby RDS instance in the other availability zone.
 
+### 3. Project Setup
 
-## Development Process
+## 3a. Local Setup
+
+## 3b. Pipeline Setup
+
+1. Deploy the bootstrap configuration on AWS:
+
+`cd bootsrap
+terraform apply`
+
+2. After the bootstrap config is up, run the GitHub Actions 'deploy' pipeline to push the Docker image to AWS ECR.
+
+3. After, run the the GitHub Actions 'apply' pipeline, which will provision the Fider applications infrastructure.
+
+[IMPORTANT] Do not cancel a pipeline run while `terraform apply` or `terraform destroy` is running. It can leave AWS resources untracked by the Terraform state and leave the state locked.
+
+4. Visited the domain `app.libaanolow.co.uk` (currently not up to avoid incurring costs).
+
+### 3d. Project Dependencies
+
+* AWS account
+* Domain (I used a domain from Cloudflare)
+
+### 4. Development Process
 
 To create the project, I employed an agile development process where I made small iterative changes as commits.
 
@@ -80,7 +99,7 @@ a. deploy.yml pushed my docker image to ECR.
 b. apply.yml provisioned the infrastructure.
 c. destroy.yml destroyed my infrastructure.
 
-## Repository Structure
+### 5. Project Structure
 
 ```
 ecs-project/
@@ -121,6 +140,6 @@ ecs-project/
 └── README.md
 ```
 
-## Screenshots
+### 6. Pipeline Screenshots
 
-Screenshots of the app running successfully.
+Screenshots of the pipelines running successfully.
