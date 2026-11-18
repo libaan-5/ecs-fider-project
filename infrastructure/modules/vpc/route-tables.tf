@@ -5,7 +5,7 @@ resource "aws_route_table" "rt_private_subnet" {
 
   route {
     cidr_block = "0.0.0.0/0"
-    gateway_id = aws_nat_gateway.ngw.id
+    nat_gateway_id = aws_nat_gateway.ngw.id
   }
 }
 
@@ -16,7 +16,7 @@ resource "aws_route_table" "rt_public_subnet" {
 
   route {
     cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.gw.id
+    nat_gateway_id = aws_internet_gateway.gw.id
   }
 }
 
