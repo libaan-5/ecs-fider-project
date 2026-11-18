@@ -11,25 +11,35 @@
 
 ## 1. Project Overview
 
-What is Fider?
+Fider is a collaborative open platform to collect, prioritize feedback and vote on features.
 
-Fider is a 
+I chose this application because it requires persistent data storage, introducing the additional challenge of integrating a relational database into the deployment architecture.
 
-I chose Fider as my application because it requires a database and I wanted to challenge myself and deploy it regardless of that constraint.
+The infrastructure is provisioned using Terraform, while GitHub Actions is used to automate infrastructure provisioning and Docker image publishing. 
+
+The project was developed incrementally, starting with manual AWS provisioning (ClickOps), followed by Infrastructure as Code and finally CI/CD automation.
 
 ## 1a. Why ECS Fargate over ECS EC2?
 
 I decided to go with Fargate since I wanted to avoid the additional complexity of managing servers and focus on deploying and running my application.
 
+I chose AWS Fargate because I wanted to focus on container orchestration and deployment without having deal with the additional complexity of managing servers (EC2).
+
+Fargate abstracts away all of the infrastructure management, allowing me to focus on the application infrastructure, including networking, security groups and IAM permissions.
+
 # 1b. Why not a normal VM or a free deploy like Vercel or Netlify ?
 
-- VM’s / free-deploy platforms abstract away most of the AWS components I wanted to implement in this project. 
-- Additionally, VM’s are not light-weight like docker containers as they contain a seperate guest OS, pushing docker containers to AWS ECR is faster and more efficient as they’re lighter as they use the host OS.
-- **Finally, they dont provide me with the same scaling flexibility that AWS Auto Scaling Groups do.**
+In this project, my aim was to directly configure cloud infrastructure rather than use VM’s / free-deploys which abstract that. Using AWS allowed me to create a VPC and use services such as IAM, ECS, ECR, RDS and Application Load Balancers. 
 
-## 1c. How many users / how many do I expect?
+I also wanted to containerise the application using Docker so that the application and its dependencies could be packaged into a consistent image and deployed through different environments. VM’s are not light-weight like docker containers as they contain a seperate guest OS, pushing containers to container registries (like AWS ECR / Dockerhub) is faster and more efficient since they use the host OS.
 
-This is a demo portfolio project, expected to serve single digit users but its built to handle large amounts of traffic via the ALB. 
+## 1c. Expected traffic
+
+This is a portfolio project intended for demonstration purposes, rather than a production application.
+
+I expect relatively low traffic, likely consisting of occasional users accessing the application to explore its functionality.
+
+The architecture uses an Application Load Balancer to distribute incoming requests to registered ECS targets. Two tasks run across two AZs for availability, **however the current deployment is not yet load-tested for high traffic volumes.**
 
 ### 2. Application Demo
 
