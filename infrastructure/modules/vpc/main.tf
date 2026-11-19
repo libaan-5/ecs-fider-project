@@ -66,7 +66,7 @@ resource "aws_nat_gateway" "ngw" {
   subnet_id     = aws_subnet.public[each.key].id
 
   tags = {
-    Name = "NAT GW"
+    Name = "nat-gw-${each.value.public.name}"
   }
 
   # To ensure proper ordering, it is recommended to add an explicit dependency
