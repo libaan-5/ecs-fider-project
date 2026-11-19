@@ -29,8 +29,40 @@ data "aws_availability_zone" "az-2" {
 
 # Create a NAT Gateway within the VPC
 
+locals {
+  availability_zones = { 
+    az-1 = {
+
+      az = data.aws_availability_zone.az-1
+
+      private = {
+        name = "private-1"
+        cidr_block        = "10.0.11.0/24"
+      }
+      public = {
+        name = "public-1"
+        cidr_block        = "10.0.1.0/24"
+      }
+    }
+    az-2 = {
+
+      az = data.aws_availability_zone.az-2 
+
+      private = {
+        name = "private-2"
+        cidr_block        = "10.0.12.0/24"
+      }
+      public = {
+        name = "public-2"
+        cidr_block        = "10.0.2.0/24"
+      }
+    }
+  }
+}
+
 resource "aws_nat_gateway" "ngw" {
-  allocation_id = aws_eip.one.id
+  for_each = local.availability_zones
+  allocation_id = aws_eip.eip[each.key].id
   subnet_id     = aws_subnet.public-1.id
 
   tags = {
@@ -42,51 +74,32 @@ resource "aws_nat_gateway" "ngw" {
   depends_on = [aws_internet_gateway.gw]
 }
 
-resource "aws_eip" "one" {
+resource "aws_eip" "eip" {
+  for_each = local.availability_zones
   domain = "vpc"
 }
 
-# 2 Private Subnets
+# 2 Private Subnets + 2 Public Subnets in a for_each loop
 
-resource "aws_subnet" "private-1" {
+resource "aws_subnet" "private" {
+  for_each = local.availability_zones
   vpc_id            = aws_vpc.main.id
-  cidr_block        = "10.0.11.0/24"
-  availability_zone = data.aws_availability_zone.az-1.name
+  cidr_block        = each.value.private.cidr_block
+  availability_zone = each.value.az.name
 
   tags = {
-    Name = "ecs-subnet-private-1"
+    Name = "ecs-subnet-${each.value.private.name}"
   }
 }
 
-resource "aws_subnet" "private-2" {
+resource "aws_subnet" "public" {
+  for_each = local.availability_zones
   vpc_id            = aws_vpc.main.id
-  cidr_block        = "10.0.12.0/24"
-  availability_zone = data.aws_availability_zone.az-2.name
+  cidr_block        = each.value.public.cidr_block
+  availability_zone = each.value.az.name
 
   tags = {
-    Name = "ecs-subnet-private-2"
-  }
-}
-
-# 2 Public Subnets
-
-resource "aws_subnet" "public-1" {
-  vpc_id            = aws_vpc.main.id
-  cidr_block        = "10.0.1.0/24"
-  availability_zone = data.aws_availability_zone.az-1.name
-
-  tags = {
-    Name = "ecs-subnet-public-1"
-  }
-}
-
-resource "aws_subnet" "public-2" {
-  vpc_id            = aws_vpc.main.id
-  cidr_block        = "10.0.2.0/24"
-  availability_zone = data.aws_availability_zone.az-2.name
-
-  tags = {
-    Name = "ecs-subnet-public-2"
+    Name = "ecs-subnet-${each.value.public.name}"
   }
 }
 
@@ -105,7 +118,7 @@ resource "aws_lb" "alb" {
   internal                   = false
   load_balancer_type         = "application"
   security_groups            = [aws_security_group.alb.id]
-  subnets                    = [aws_subnet.public-1.id, aws_subnet.public-2.id]
+  subnets                    = [for subnet in aws_subnet.public : subnet.id]
   depends_on                 = [aws_s3_bucket_policy.allow_alb_bucket]
   enable_deletion_protection = false
 

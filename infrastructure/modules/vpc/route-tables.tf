@@ -1,22 +1,24 @@
 # Create route table for private subnets
 
 resource "aws_route_table" "rt_private_subnet" {
+  for_each = local.availability_zones
   vpc_id = aws_vpc.main.id
 
   route {
     cidr_block = "0.0.0.0/0"
-    nat_gateway_id = aws_nat_gateway.ngw.id
+    nat_gateway_id = aws_nat_gateway.ngw[each.key].id
   }
 }
 
 # Create route table for public subnets
 
 resource "aws_route_table" "rt_public_subnet" {
+  for_each = local.availability_zones
   vpc_id = aws_vpc.main.id
 
   route {
     cidr_block = "0.0.0.0/0"
-    nat_gateway_id = aws_internet_gateway.gw.id
+    gateway_id = aws_internet_gateway.gw.id
   }
 }
 
