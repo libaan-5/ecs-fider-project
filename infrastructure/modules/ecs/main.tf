@@ -16,7 +16,7 @@ resource "aws_ecs_service" "main" {
   launch_type     = "FARGATE"
 
   network_configuration {
-    subnets = [var.private_subnet]
+    subnets = var.private_subnet
     security_groups  = [var.ecs_security_group_id]
     assign_public_ip = false
   }

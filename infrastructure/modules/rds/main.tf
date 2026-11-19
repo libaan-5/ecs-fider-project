@@ -17,5 +17,5 @@ resource "aws_db_instance" "default" {
 resource "aws_db_subnet_group" "rds" {
   name = "fider-db-subnet-group"
 
-  subnet_ids = [var.private_subnet]
+  subnet_ids = var.private_subnet
 }
