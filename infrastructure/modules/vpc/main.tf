@@ -30,40 +30,40 @@ data "aws_availability_zone" "az-2" {
 # Create a NAT Gateway within the VPC
 
 locals {
-  availability_zones = { 
+  availability_zones = {
     az-1 = {
 
       az = data.aws_availability_zone.az-1
 
       private = {
-        name = "private-1"
-        cidr_block        = "10.0.11.0/24"
+        name       = "private-1"
+        cidr_block = "10.0.11.0/24"
       }
       public = {
-        name = "public-1"
-        cidr_block        = "10.0.1.0/24"
+        name       = "public-1"
+        cidr_block = "10.0.1.0/24"
       }
     }
     az-2 = {
 
-      az = data.aws_availability_zone.az-2 
+      az = data.aws_availability_zone.az-2
 
       private = {
-        name = "private-2"
-        cidr_block        = "10.0.12.0/24"
+        name       = "private-2"
+        cidr_block = "10.0.12.0/24"
       }
       public = {
-        name = "public-2"
-        cidr_block        = "10.0.2.0/24"
+        name       = "public-2"
+        cidr_block = "10.0.2.0/24"
       }
     }
   }
 }
 
 resource "aws_nat_gateway" "ngw" {
-  for_each = local.availability_zones
+  for_each      = local.availability_zones
   allocation_id = aws_eip.eip[each.key].id
-  subnet_id     =   aws_subnet.public[each.key].id
+  subnet_id     = aws_subnet.public[each.key].id
 
   tags = {
     Name = "NAT GW"
@@ -76,13 +76,13 @@ resource "aws_nat_gateway" "ngw" {
 
 resource "aws_eip" "eip" {
   for_each = local.availability_zones
-  domain = "vpc"
+  domain   = "vpc"
 }
 
 # 2 Private Subnets + 2 Public Subnets in a for_each loop
 
 resource "aws_subnet" "private" {
-  for_each = local.availability_zones
+  for_each          = local.availability_zones
   vpc_id            = aws_vpc.main.id
   cidr_block        = each.value.private.cidr_block
   availability_zone = each.value.az.name
@@ -93,7 +93,7 @@ resource "aws_subnet" "private" {
 }
 
 resource "aws_subnet" "public" {
-  for_each = local.availability_zones
+  for_each          = local.availability_zones
   vpc_id            = aws_vpc.main.id
   cidr_block        = each.value.public.cidr_block
   availability_zone = each.value.az.name
