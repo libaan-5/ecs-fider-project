@@ -63,7 +63,7 @@ locals {
 resource "aws_nat_gateway" "ngw" {
   for_each = local.availability_zones
   allocation_id = aws_eip.eip[each.key].id
-  subnet_id     = aws_subnet.public-1.id
+  subnet_id     = [for subnet in aws_subnet.public : subnet.id]
 
   tags = {
     Name = "NAT GW"

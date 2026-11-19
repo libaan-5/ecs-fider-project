@@ -20,11 +20,7 @@ variable "target_group_arn" {
   type = string
 }
 
-variable "private_subnet_1" {
-  type = string
-}
-
-variable "private_subnet_2" {
+variable "private_subnet" {
   type = string
 }
 

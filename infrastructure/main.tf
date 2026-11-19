@@ -30,16 +30,14 @@ module "ecs" {
   db_password           = var.db_password
   repository_url        = module.ecr.repository_url
   target_group_arn      = module.vpc.target_group_arn
-  private_subnet_1      = module.vpc.private_subnet_1
-  private_subnet_2      = module.vpc.private_subnet_2
+  private_subnet      = module.vpc.private_subnet
   ecs_security_group_id = module.vpc.ecs_security_group_id
 }
 
 module "rds" {
   source = "./modules/rds"
 
-  private_subnet_1      = module.vpc.private_subnet_1
-  private_subnet_2      = module.vpc.private_subnet_2
+  private_subnet      = module.vpc.private_subnet
   db_password           = var.db_password
   rds_security_group_id = module.vpc.rds_security_group_id
 
