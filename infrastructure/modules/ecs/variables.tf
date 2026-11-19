@@ -21,7 +21,7 @@ variable "target_group_arn" {
 }
 
 variable "private_subnet" {
-  type = string
+  type = list(string)
 }
 
 variable "ecs_security_group_id" {

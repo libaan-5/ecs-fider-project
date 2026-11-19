@@ -1,5 +1,5 @@
 variable "private_subnet" {
-  type = string
+  type = list(string)
 }
 
 variable "db_password" {
