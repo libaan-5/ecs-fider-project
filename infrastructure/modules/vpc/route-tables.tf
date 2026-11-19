@@ -26,7 +26,7 @@ resource "aws_route_table" "rt_public_subnet" {
 
 resource "aws_route_table_association" "public" {
   for_each = local.availability_zones
-  subnet_id      = [for subnet in aws_subnet.public : subnet.id]
+  subnet_id      = aws_subnet.public[each.key].id
   route_table_id = aws_route_table.rt_public_subnet[each.key].id
 }
 
@@ -34,6 +34,6 @@ resource "aws_route_table_association" "public" {
 
 resource "aws_route_table_association" "private" {
   for_each = local.availability_zones
-  subnet_id      = [for subnet in aws_subnet.private : subnet.id]
+  subnet_id      = aws_subnet.private[each.key].id
   route_table_id = aws_route_table.rt_private_subnet[each.key].id
 }
