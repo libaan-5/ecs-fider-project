@@ -82,7 +82,7 @@ data "aws_iam_policy_document" "backend_s3" {
       variable = "s3:prefix"
 
       values = [
-        "ecs-project/infrastructure/terraform.tfstate" 
+        "ecs-project/infrastructure/terraform.tfstate"
       ]
     }
   }
@@ -90,7 +90,7 @@ data "aws_iam_policy_document" "backend_s3" {
   statement {
     effect = "Allow"
     actions = [
-      "s3:GetObject", 
+      "s3:GetObject",
       "s3:PutObject"
     ]
 
@@ -102,13 +102,13 @@ data "aws_iam_policy_document" "backend_s3" {
   statement {
     effect = "Allow"
     actions = [
-        "s3:GetObject", 
-        "s3:PutObject",
-        "s3:DeleteObject"
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:DeleteObject"
     ]
 
     resources = [
-        "arn:aws:s3:::libaan-ecs-terraform-state-463256610751/ecs-project/infrastructure/terraform.tfstate.tflock"
+      "arn:aws:s3:::libaan-ecs-terraform-state-463256610751/ecs-project/infrastructure/terraform.tfstate.tflock"
     ]
   }
 }
@@ -147,7 +147,7 @@ data "aws_iam_policy_document" "github_actions_permissions" {
 
     resources = [
       "arn:aws:acm:eu-west-2:463256610751:certificate/*",
-      "arn:aws:acm:eu-west-2:463256610751:certificate/1ecb871a-40ed-43a0-9551-73ced78c2721"]
+    "arn:aws:acm:eu-west-2:463256610751:certificate/1ecb871a-40ed-43a0-9551-73ced78c2721"]
   }
 
   # CREATE ECR REPO
@@ -224,7 +224,7 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     resources = [
       "arn:aws:ec2:eu-west-2:463256610751:vpc/*",
       "*"
-      ]
+    ]
   }
 
   # ALLOCATE AND DESCRIBE ELASTIC IP
@@ -243,7 +243,7 @@ data "aws_iam_policy_document" "github_actions_permissions" {
     ]
   }
 
-   # ALLOCATE AND DESCRIBE ELASTIC IP
+  # ALLOCATE AND DESCRIBE ELASTIC IP
   statement {
     effect = "Allow"
     actions = [
@@ -306,7 +306,7 @@ data "aws_iam_policy_document" "github_actions_permissions" {
   }
 
   statement {
-    effect = "Allow"
+    effect  = "Allow"
     actions = ["elasticloadbalancing:DescribeTargetGroups "]
 
     resources = ["*"]

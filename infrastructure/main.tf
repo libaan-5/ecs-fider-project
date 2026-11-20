@@ -5,7 +5,9 @@ module "acm" {
 module "cloudflare" {
   source = "./modules/cloudflare"
 
-  dns_name = module.vpc.dns_name
+  dns_name    = module.vpc.dns_name
+  dkim_tokens = module.ses.dkim_tokens
+  domain      = module.ses.domain
 }
 
 module "cert_validation" {
@@ -48,6 +50,11 @@ module "vpc" {
 
   acm_certificate_arn = aws_acm_certificate_validation.validation.certificate_arn
 }
+
+module "ses" {
+  source = "./modules/ses"
+}
+
 
 resource "aws_acm_certificate_validation" "validation" {
   certificate_arn         = module.acm.certificate_arn
