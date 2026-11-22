@@ -5,9 +5,9 @@ module "acm" {
 module "cloudflare" {
   source = "./modules/cloudflare"
 
-  dns_name    = module.vpc.dns_name
-  dkim_tokens = module.ses.dkim_tokens
-  domain      = module.ses.domain
+  dns_name           = module.vpc.dns_name
+  dkim_tokens        = module.ses.dkim_tokens
+  domain             = module.ses.domain
   verification_token = module.ses.verification_token
 }
 
@@ -19,10 +19,6 @@ module "cert_validation" {
 
 module "ecr" {
   source = "./modules/ecr"
-}
-
-module "github-oidc" {
-  source = "./modules/github-oidc"
 }
 
 module "ecs" {
