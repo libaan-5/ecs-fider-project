@@ -13,8 +13,22 @@ data "cloudflare_zone" "zone" {
   }
 }
 
+resource "cloudflare_dns_record" "ses_domain_verification" {
+  name    = "libaanolow.co.uk"
+  proxied = false
+  ttl     = 1
+  type    = "TXT"
+  zone_id = data.cloudflare_zone.zone.id
+  content = var.verification_token
+}
+
+
 resource "cloudflare_dns_record" "ses_dkim_record" {
-  for_each = toset(var.dkim_tokens)
+  for_each = {
+    token1 = var.dkim_tokens[0]
+    token2 = var.dkim_tokens[1]
+    token3 = var.dkim_tokens[2]
+  }
 
   zone_id = data.cloudflare_zone.zone.id
   name    = "${each.value}._domainkey"

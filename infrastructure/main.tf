@@ -8,6 +8,7 @@ module "cloudflare" {
   dns_name    = module.vpc.dns_name
   dkim_tokens = module.ses.dkim_tokens
   domain      = module.ses.domain
+  verification_token = module.ses.verification_token
 }
 
 module "cert_validation" {

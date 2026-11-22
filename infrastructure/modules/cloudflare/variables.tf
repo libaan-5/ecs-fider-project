@@ -9,3 +9,7 @@ variable "dkim_tokens" {
 variable "domain" {
   type = string
 }
+
+variable "verification_token" {
+  type = string
+}
