@@ -3,8 +3,8 @@ FROM golang:1.27.1-bookworm AS go_build_stage
 
 WORKDIR /app
 
-RUN apt update \
-&& apt install make \
+RUN apt-get update \
+&& apt-get install make \
 && rm -rf /var/lib/apt/lists/*
 
 COPY fider/go.mod fider/go.sum fider/Makefile ./ 
@@ -30,6 +30,12 @@ RUN make build-ui && make build-ssr
 
 # Stage 3:
 FROM debian:bookworm-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && update-ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 COPY --from=go_build_stage /app/fider .
