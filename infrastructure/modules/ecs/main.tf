@@ -75,11 +75,11 @@ resource "aws_ecs_task_definition" "service" {
         },
         {
           name  = "EMAIL_SMTP_HOST"
-          value = "localhost"
+          value = "email-smtp.eu-west-2.amazonaws.com"
         },
         {
           name  = "EMAIL_SMTP_PORT"
-          value = "1025"
+          value = "587"
         },
         {
           name  = "EMAIL_SMTP_USERNAME"

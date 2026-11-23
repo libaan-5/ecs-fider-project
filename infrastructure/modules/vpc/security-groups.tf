@@ -76,4 +76,11 @@ resource "aws_vpc_security_group_egress_rule" "ecs-egress-to-https" {
   to_port     = 443
 }
 
-
+resource "aws_vpc_security_group_egress_rule" "ecs-egress-to-smtp" {
+  security_group_id = aws_security_group.ecs-task.id
+  
+  cidr_ipv4         = "0.0.0.0/0"
+  from_port         = 587
+  ip_protocol       = "tcp"
+  to_port           = 587
+}
