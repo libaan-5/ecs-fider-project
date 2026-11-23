@@ -43,7 +43,7 @@ jobs:
             TF_VAR_db_password: ${{ secrets.DB_PASSWORD }}
             TF_VAR_jwt_secret: ${{ secrets.JWT_SECRET }}
             TF_VAR_smtp_user: ${{ secrets.SMTP_USER }}
-            TF_VAR_smtp_pass: ${{ secrets.smtp_PASS }}
+            TF_VAR_smtp_pass: ${{ secrets.SMTP_PASS }}
         run: terraform apply -auto-approve
         
 
