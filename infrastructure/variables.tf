@@ -12,3 +12,13 @@ variable "cloudflare_api_token" {
   type      = string
   sensitive = true
 }
+
+variable "smtp_user" {
+  type      = string
+  sensitive = true
+}
+
+variable "smtp_pass" {
+  type      = string
+  sensitive = true
+}

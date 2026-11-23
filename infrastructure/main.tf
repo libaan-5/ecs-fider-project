@@ -31,6 +31,8 @@ module "ecs" {
   target_group_arn      = module.vpc.target_group_arn
   private_subnet        = module.vpc.private_subnet
   ecs_security_group_id = module.vpc.ecs_security_group_id
+  smtp_user             = var.smtp_user
+  smtp_pass             = var.smtp_pass
 }
 
 module "rds" {

@@ -27,3 +27,11 @@ variable "private_subnet" {
 variable "ecs_security_group_id" {
   type = string
 }
+
+variable "smtp_user" {
+  type = string
+}
+
+variable "smtp_pass" {
+  type = string
+}

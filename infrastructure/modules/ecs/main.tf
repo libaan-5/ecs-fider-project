@@ -83,11 +83,11 @@ resource "aws_ecs_task_definition" "service" {
         },
         {
           name  = "EMAIL_SMTP_USERNAME"
-          value = ""
+          value = var.smtp_user
         },
         {
           name  = "EMAIL_SMTP_PASSWORD"
-          value = ""
+          value = var.smtp_pass
         }
       ]
       logConfiguration = {
