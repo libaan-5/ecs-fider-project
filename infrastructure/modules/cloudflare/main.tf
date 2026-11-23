@@ -14,7 +14,7 @@ data "cloudflare_zone" "zone" {
 }
 
 resource "cloudflare_dns_record" "ses_domain_verification" {
-  name    = "libaanolow.co.uk"
+  name    = "_amazonses"
   proxied = false
   ttl     = 1
   type    = "TXT"
@@ -41,5 +41,5 @@ resource "cloudflare_dns_record" "ses_dkim_record" {
 resource "aws_ses_domain_identity_verification" "domain_verification" {
   domain = var.domain
 
-  depends_on = [cloudflare_dns_record.ses_dkim_record]
+  depends_on = [cloudflare_dns_record.ses_domain_verification]
 }

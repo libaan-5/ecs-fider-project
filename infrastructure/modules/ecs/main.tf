@@ -63,7 +63,7 @@ resource "aws_ecs_task_definition" "service" {
         },
         {
           name  = "EMAIL_NOREPLY"
-          value = "noreply@yourdomain.com"
+          value = "no-reply@libaanolow.co.uk"
         },
         {
           name  = "DATABASE_URL"
