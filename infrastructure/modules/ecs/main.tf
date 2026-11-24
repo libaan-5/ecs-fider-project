@@ -96,6 +96,14 @@ resource "aws_ecs_task_definition" "service" {
         {
           name  = "OAUTH_GOOGLE_SECRET"
           value = var.oauth_google_secret
+        },
+        {
+          name  = "OAUTH_GITHUB_CLIENTID"
+          value = var.oauth_github_clientid
+        },
+        {
+          name  = "OAUTH_GITHUB_SECRET"
+          value = var.oauth_github_secret
         }
       ]
       logConfiguration = {

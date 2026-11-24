@@ -35,7 +35,8 @@ module "ecs" {
   smtp_pass             = var.smtp_pass
   oauth_google_secret   = var.oauth_google_secret
   oauth_google_clientid = var.oauth_google_clientid
-
+  oauth_github_secret   = var.oauth_github_secret
+  oauth_github_clientid = var.oauth_github_clientid
 }
 
 module "rds" {

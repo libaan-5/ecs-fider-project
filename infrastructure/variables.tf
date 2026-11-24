@@ -32,3 +32,13 @@ variable "oauth_google_clientid" {
   type      = string
   sensitive = true
 }
+
+variable "oauth_github_secret" {
+  type      = string
+  sensitive = true
+}
+
+variable "oauth_github_clientid" {
+  type      = string
+  sensitive = true
+}
