@@ -29,9 +29,21 @@ variable "ecs_security_group_id" {
 }
 
 variable "smtp_user" {
-  type = string
+  type      = string
+  sensitive = true
 }
 
 variable "smtp_pass" {
-  type = string
+  type      = string
+  sensitive = true
+}
+
+variable "oauth_google_secret" {
+  type      = string
+  sensitive = true
+}
+
+variable "oauth_google_clientid" {
+  type      = string
+  sensitive = true
 }

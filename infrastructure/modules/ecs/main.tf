@@ -88,6 +88,14 @@ resource "aws_ecs_task_definition" "service" {
         {
           name  = "EMAIL_SMTP_PASSWORD"
           value = var.smtp_pass
+        },
+        {
+          name  = "OAUTH_GOOGLE_CLIENTID"
+          value = var.oauth_google_clientid
+        },
+        {
+          name  = "OAUTH_GOOGLE_SECRET"
+          value = var.oauth_google_secret
         }
       ]
       logConfiguration = {

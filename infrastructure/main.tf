@@ -33,6 +33,9 @@ module "ecs" {
   ecs_security_group_id = module.vpc.ecs_security_group_id
   smtp_user             = var.smtp_user
   smtp_pass             = var.smtp_pass
+  oauth_google_secret   = var.oauth_google_secret
+  oauth_google_clientid = var.oauth_google_clientid
+
 }
 
 module "rds" {

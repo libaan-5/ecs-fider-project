@@ -22,3 +22,13 @@ variable "smtp_pass" {
   type      = string
   sensitive = true
 }
+
+variable "oauth_google_secret" {
+  type      = string
+  sensitive = true
+}
+
+variable "oauth_google_clientid" {
+  type      = string
+  sensitive = true
+}
