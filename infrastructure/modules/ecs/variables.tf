@@ -49,11 +49,11 @@ variable "oauth_google_clientid" {
 }
 
 variable "oauth_github_clientid" {
-  type = string 
+  type      = string
   sensitive = true
 }
 
 variable "oauth_github_secret" {
-  type = string 
+  type      = string
   sensitive = true
 }
