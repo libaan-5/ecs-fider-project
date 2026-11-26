@@ -12,7 +12,7 @@ resource "aws_ecs_service" "main" {
   name            = "fider-service"
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.service.arn
-  desired_count   = 2
+  desired_count   = 1
   launch_type     = "FARGATE"
 
   network_configuration {
@@ -40,15 +40,14 @@ resource "aws_ecs_task_definition" "service" {
   requires_compatibilities = ["FARGATE"]
   network_mode             = "awsvpc"
 
-  cpu    = 256
-  memory = 512
+  cpu    = 512
+  memory = 1024
 
   container_definitions = jsonencode([
     {
       name      = "first"
       image     = "${var.repository_url}:latest"
-      cpu       = 10
-      memory    = 256
+      memory    = 768
       essential = true
       portMappings = [
         {
