@@ -151,11 +151,11 @@ resource "aws_s3_bucket_policy" "allow_alb_bucket" {
 }
 
 resource "aws_lb_target_group" "tg" {
-  name        = "fider-tg"
-  port        = 3000
-  protocol    = "HTTP"
-  target_type = "ip"
-  vpc_id      = aws_vpc.main.id
+  name                 = "fider-tg"
+  port                 = 3000
+  protocol             = "HTTP"
+  target_type          = "ip"
+  vpc_id               = aws_vpc.main.id
   deregistration_delay = 30
 
   health_check {
