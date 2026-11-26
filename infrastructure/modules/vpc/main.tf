@@ -156,6 +156,7 @@ resource "aws_lb_target_group" "tg" {
   protocol    = "HTTP"
   target_type = "ip"
   vpc_id      = aws_vpc.main.id
+  deregistration_delay = 30
 
   health_check {
     path = "/_health"
