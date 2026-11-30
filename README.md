@@ -43,7 +43,7 @@ The architecture uses an Application Load Balancer to distribute incoming reques
 
 The Fider application running:
 
-<video controls src="images/1130 (1).mp4" title="Title"></video>
+<video controls src="images/1130 (1)(1).mp4" title="Title"></video>
 
 Emails from no-reply email (that I used to log in):
 
