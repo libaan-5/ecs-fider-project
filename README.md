@@ -27,7 +27,7 @@ I chose AWS Fargate because I wanted to focus on container orchestration and dep
 
 ### 1b. Why not a normal VM or a free deploy like Vercel or Netlify ?
 
-In this project, my aim was to directly configure cloud infrastructure rather than use VM’s / free-deploys which abstract that. Using AWS allowed me to create a VPC and use services such as IAM, ECS, ECR, RDS and Application Load Balancers. 
+In this project, my aim was to directly configure cloud infrastructure rather than use VMs / free-deploys which abstract that. Using AWS allowed me to create a VPC and use services such as IAM, ECS, ECR, RDS and Application Load Balancers. 
 
 I also wanted to containerise the application using Docker so that the application and its dependencies could be packaged into a consistent image and deployed through different environments. VMs are not light-weight like docker containers as they contain a seperate guest operating system, pushing containers to container registries (like AWS ECR / Dockerhub) is faster and more efficient since they use the host operating system.
 
@@ -41,8 +41,16 @@ The architecture uses an Application Load Balancer to distribute incoming reques
 
 ## 2. Application Demo
 
-GIFs of the app running.
-HTTPS visible in the browser.
+The Fider application running:
+
+<video controls src="images/1130 (1).mp4" title="Title"></video>
+
+Emails from no-reply email (that I used to log in):
+
+![alt text](<images/Screenshot (134).png>)
+
+![alt text](<images/Screenshot (135).png>)
+
 
 ## 3. Architecture Diagram
 
@@ -57,11 +65,13 @@ HTTPS visible in the browser.
 - IAM Roles considering least-privilege
 - OIDC
 
-Limited through AWS free tier: 
-
-I was unable to place a standby RDS instance in the other availability zone.
+I was unable to place a standby RDS instance in the other availability zone (eu-west-2b) since I was using an account on the AWS free tier, which is an improvement I would make in the future.
 
 ## 4. Project Setup
+
+I signed in at aws.amazon.com, created an IAM user and gave it permissions.
+
+I pushed the docker image 
 
 ### 4a. Local Setup
 
