@@ -42,7 +42,7 @@ The architecture uses an Application Load Balancer to distribute incoming reques
 ## 2. Application Demo
 
 The Fider application running:
-<video controls src="images/1130 (1)(2).mov" title="Title"></video>
+https://github.com/user-attachments/assets/61ab4f46-c63c-4d96-a072-9d7d405c8041
 
 Emails from no-reply email (that I used to log in):
 
