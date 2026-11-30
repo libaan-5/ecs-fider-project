@@ -70,14 +70,19 @@ I was unable to place a standby RDS instance in the other availability zone.
 
 ### 4b. Pipeline Setup
 
+Steps I took to run the Fider app using GitHub Actions:
+
 1. Deploy the bootstrap configuration on AWS:
 
-`cd bootsrap
-terraform apply`
+```
+cd bootstrap
 
-2. After the bootstrap config is up, run the GitHub Actions 'deploy' pipeline to push the Docker image to AWS ECR.
+terraform apply
+```
 
-3. After, run the the GitHub Actions 'apply' pipeline, which will provision the Fider applications infrastructure.
+2. After the bootstrap config is up, run the GitHub Actions 'apply' pipeline which will provision the Fider applications infrastructure.
+
+3. After, run the the GitHub Actions 'deploy' pipeline, to push the Docker image to AWS ECR.
 
 [IMPORTANT] Do not cancel a pipeline run while `terraform apply` or `terraform destroy` is running. It can leave AWS resources untracked by the Terraform state and leave the state locked.
 
@@ -155,3 +160,15 @@ ecs-project/
 ## 7. Pipeline Screenshots
 
 Screenshots of the pipelines running successfully.
+
+Docker image build pipeline (deploy.yml):
+
+![alt text](<images/Screenshot (131).png>)
+
+Build terraform infrastructure (apply.yml):
+
+![alt text](<images/Screenshot (132).png>)
+
+Destroy terraform infrastructure (destroy.yml):
+
+![alt text](<images/Screenshot (133).png>)
