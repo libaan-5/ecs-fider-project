@@ -41,20 +41,27 @@ The architecture uses an Application Load Balancer to distribute incoming reques
 
 ## 2. Application Demo
 
-The Fider application running:
+New Fider account setup (Fider application running):
+
+https://github.com/user-attachments/assets/ca0aee64-f7c2-4b8e-8ee6-2d1a938911e3
+
+The verification confirmation email (configured via Amazon SES):
+
+<img src="images/Screenshot (136).png" alt="alt text" width="500">
+
+Testing Fider app functionality:
 
 https://github.com/user-attachments/assets/61ab4f46-c63c-4d96-a072-9d7d405c8041
 
-Emails from no-reply email (that I used to log in):
+Email sent from no-reply email (to my log-in email):
 
-![alt text](<images/Screenshot (134).png>)
+<img src="images/Screenshot (134).png" alt="alt text" width="600">
 
-![alt text](<images/Screenshot (135).png>)
-
+<img src="images/Screenshot (135).png" alt="alt text" width="400">
 
 ## 3. Architecture Diagram
 
-![alt text](<images/Screenshot (117).png>)
+<img src="images/Screenshot (117).png" alt="alt text" width="700">
 
 - Two Public Subnets
 - Two Private Subnets
@@ -170,12 +177,12 @@ Screenshots of the pipelines running successfully.
 
 Docker image build pipeline (deploy.yml):
 
-![alt text](<images/Screenshot (131).png>)
+<img src="images/Screenshot (131).png" alt="alt text" width="1000">
 
 Build terraform infrastructure (apply.yml):
 
-![alt text](<images/Screenshot (132).png>)
+<img src="images/Screenshot (132).png" alt="alt text" width="1000">
 
 Destroy terraform infrastructure (destroy.yml):
 
-![alt text](<images/Screenshot (133).png>)
+<img src="images/Screenshot (133).png" alt="alt text" width="1000">
