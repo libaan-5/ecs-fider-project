@@ -88,17 +88,33 @@ A Multi-AZ deployment would provide a standby database instance in another Avail
 
 ## 4. Project Setup
 
-I signed in at aws.amazon.com, created an IAM user and gave it permissions.
+The project uses Terraform to provision the AWS infrastructure and GitHub Actions to automate infrastructure provisioning, destruction and Docker image publishing.
 
-I pushed the docker image 
+#### 4a. Project Dependencies:
 
-### 4a. Local Setup
+- An AWS account
+- A domain managed through Cloudflare
+- GitHub repository secrets for AWS configuration, database credentials, SMTP and OAuth integrations.
+- Terraform
+- Docker
+- GitHub Actions
 
-### 4b. Pipeline Setup
+### 4b. Local Setup
+
+- In `fider/app/cmd/routes.go`, there was a health endpoint: "/_health"
+- When I visited it, it returned `{"status":"Healthy"}` confirming that the app was healthy. 
+
+![alt text](<images/Screenshot (32).png>)
+
+Fider Account Verification Page (Local Deployment):
+
+<img src="images/Screenshot (41).png" alt="no-reply email" width="700">
+
+### 4c. Pipeline Setup
 
 Steps I took to run the Fider app using GitHub Actions:
 
-1. Deploy the bootstrap configuration on AWS:
+1. Apply the bootstrap configuration separately to create the S3 backend and GitHub Actions OIDC resources.
 
 ```
 cd bootstrap
@@ -106,18 +122,13 @@ cd bootstrap
 terraform apply
 ```
 
-2. After the bootstrap config is up, run the GitHub Actions 'apply' pipeline which will provision the Fider applications infrastructure.
+2. After the bootstrap config is up, run the GitHub Actions 'apply.yml' pipeline which will provision the Fider applications infrastructure.
 
-3. After, run the the GitHub Actions 'deploy' pipeline, to push the Docker image to AWS ECR.
+3. After, run the the GitHub Actions 'build.yml' pipeline, to build and push the Docker image to AWS ECR using both the Git commit SHA and `latest` tags.
 
-[IMPORTANT] Do not cancel a pipeline run while `terraform apply` or `terraform destroy` is running. It can leave AWS resources untracked by the Terraform state and leave the state locked.
+The application is currently not running to avoid unnecessary AWS costs.
 
-4. Visited the domain `app.libaanolow.co.uk` (currently not up to avoid incurring costs).
-
-### 4c. Project Dependencies
-
-* AWS account
-* Domain (I used a domain from Cloudflare)
+**IMPORTANT:** Do not cancel a pipeline run while `terraform apply` or `terraform destroy` steps are running. It can leave AWS resources untracked by the Terraform state and leave the state locked.
 
 ## 5. Development Process
 
@@ -125,43 +136,54 @@ To create the project, I employed an agile development process where I made smal
 
 ### 5a. Earliest Version (ClickOps)
 
-My earliest version of the project involved me provisioning the infrastructure manually through the AWS Console. I did this so I could understand how all of the services and components connected together before I rebuilt it with Terraform and GitHub Actions in later versions.
+I initially provisioned the AWS infrastructure manually through the AWS Console.
+
+This helped me understand how the different AWS services interacted before rebuilding the architecture using Terraform and GitHub Actions.
 
 ### 5b. Later version (IaC)
 
-The main change was adding Terraform, and running Terraform plan, apply, and destroy commands locally in the terminal. This made it significantly easier for me to provision and tear down infrastructure.
+I introduced Terraform to define and provision the AWS infrastructure as code.
 
-I made sure to make small commits so that I could fallback to versions of the code which were good, which increased readability and kept commit history clean (didnt need to read huge commits if I had to revert or troubleshoot mistakes).
+I used `terraform plan`, `terraform apply` and `terraform destroy` to review changes, provision resources and tear down the infrastructure.
+
+I also made incremental Git commits to keep changes manageable, making it easier to review previous implementations and to revert changes when necessary.
 
 ### 5c. Final version (IaC + CI/CD)
 
-Instead of provisioning the infrastructure through my console, I implemented 3 pipelines:
+In the final version, I integrated Terraform with GitHub Actions to automate infrastructure management and Docker image pushing.
 
-- deploy.yml pushed my docker image to ECR.
+- build.yml pushed my docker image to ECR.
 - apply.yml provisioned the infrastructure.
 - destroy.yml destroyed my infrastructure.
 
-I would use workflow_dispatch to simply press a button in my GitHub Actions repo and run each individual pipeline.  
+I would use workflow_dispatch so that I could manually run each individual pipeline.
+
+GitHub Actions authenticates with AWS through OpenID Connect (OIDC), allowing workflows to assume an IAM role and obtain temporary AWS credentials without storing long-lived AWS access keys.
 
 ## 6. Project Structure
 
 ```
-ecs-project/
+ecs-fider-project/
 ├── .github/
 │   └── workflows
 │       ├── apply.yml
 │       ├── deploy.yml
 │       └── destroy.yml
+│       
 ├── bootstrap/
 │   ├── bucket.tf
 │   ├── main.tf
-│   ├── outputs.tf
+│   └─  outputs.tf
+│ 
 ├── fider/
 │   ├── app/
 │   ├── dist/
 │   └─ ...
+│ 
 ├── images/
-│   └─ Screenshot(...).png
+│   ├── architecture diagram.png
+│   └─ ...
+│ 
 ├── infrastructure/
 │   ├── modules/
 │   │   ├── acm/
@@ -177,6 +199,7 @@ ecs-project/
 │   ├── outputs.tf
 │   ├── provider.tf
 │   └── variables.tf
+│
 ├── .dockerignore
 ├── .gitignore
 ├── Dockerfile
