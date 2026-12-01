@@ -61,7 +61,7 @@ Email sent from no-reply email (to my log-in email):
 
 ## 3. Architecture Diagram
 
-<img src="images/Screenshot (117).png" alt="alt text" width="700">
+<img src="images/architecture diagram.png" alt="alt text" width="700">
 
 - Two Public Subnets
 - Two Private Subnets

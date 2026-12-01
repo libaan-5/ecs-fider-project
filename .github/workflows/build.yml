@@ -1,5 +1,5 @@
-name: Run Docker Image using GitHub Actions
-run-name: ${{ github.actor }} is attempting to run the docker image.
+name: Build and Push Docker Image using GitHub Actions
+run-name: ${{ github.actor }} is attempting to build and push the docker image.
 on:
   workflow_dispatch:
 jobs:
