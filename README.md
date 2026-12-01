@@ -22,57 +22,69 @@ The project was developed incrementally, starting with manual AWS provisioning (
 
 ### 1a. Why ECS Fargate over ECS EC2?
 
+I chose AWS Fargate because I wanted to focus on deploying and managing containerised applications without having to provision, patch or maintain the underlying EC2 instances.
 
-I chose AWS Fargate because I wanted to focus on container orchestration and deployment without having to manage the additional complexity of managing servers (EC2), which becomes abstracted.
+With Fargate, AWS manages the underlying compute infrastructure, allowing me to define the CPU and memory requirements for my ECS tasks while focusing on the application and its deployment.
 
-### 1b. Why not a normal VM or a free deploy like Vercel or Netlify ?
+### 1b. Why use Fargate? Why not a Virtual Machine or a Platform-as-a-Service?
 
-In this project, my aim was to directly configure cloud infrastructure rather than use VMs / free-deploys which abstract that. Using AWS allowed me to create a VPC and use services such as IAM, ECS, ECR, RDS and Application Load Balancers. 
+My aim was to gain practical experience configuring cloud infrastructure rather than relying on a platform that abstracts most of the underlying infrastructure.
 
-I also wanted to containerise the application using Docker so that the application and its dependencies could be packaged into a consistent image and deployed through different environments. VMs are not light-weight like docker containers as they contain a seperate guest operating system, pushing containers to container registries (like AWS ECR / Dockerhub) is faster and more efficient since they use the host operating system.
+Using AWS allowed me to work with services such as VPC, IAM, ECS, ECR, RDS and Application Load Balancers.
+
+I also wanted to containerise the application using Docker. Containers package an application and its dependencies into a consistent image that can be deployed across different environments.
+
+Unlike traditional virtual machines, containers generally share the host operating system's kernel rather than running a separate guest operating system. This typically makes containers more lightweight in terms of resource overhead.
 
 ### 1c. Expected traffic
 
-This is a portfolio project intended for demonstration purposes, rather than a production application.
+This is a portfolio project intended for demonstration purposes rather than a production application.
 
-I expect relatively low traffic, likely consisting of occasional users accessing the application to explore its functionality.
+I expect relatively low traffic, primarily from occasional users accessing the application to explore its functionality.
 
-The architecture uses an Application Load Balancer to distribute incoming requests to registered ECS targets. Two tasks run across two AZs for availability, **however the current deployment is not yet load-tested for high traffic volumes.**
+The architecture uses an Application Load Balancer to distribute incoming requests across registered ECS tasks. The ECS service is configured with a desired count of two Fargate tasks and uses private subnets across two Availability Zones.
+
+This improves application availability by allowing tasks to run across separate Availability Zones. However, the architecture has not been load-tested, and the RDS database remains a Single-AZ deployment. 
 
 ## 2. Application Demo
 
-New Fider account setup (Fider application running):
+Creating a new Fider account:
 
 https://github.com/user-attachments/assets/ca0aee64-f7c2-4b8e-8ee6-2d1a938911e3
 
-The verification confirmation email (configured via Amazon SES):
+Fider account verification email delivered through Amazon SES:
 
-<img src="images/Screenshot (136).png" alt="alt text" width="500">
+<img src="images/Screenshot (136).png" alt="Fider account verification email sent through Amazon SES" width="500">
 
-Testing Fider app functionality:
+Testing Fider application functionality and Google OAuth 2.0 sign-in:
 
 https://github.com/user-attachments/assets/61ab4f46-c63c-4d96-a072-9d7d405c8041
 
-Email sent from no-reply email (to my log-in email):
+Fider notification email sent from the configured no-reply address:
 
-<img src="images/Screenshot (134).png" alt="alt text" width="600">
+<img src="images/Screenshot (134).png" alt="Fider email notification received from the configured no-reply address" width="600">
 
-<img src="images/Screenshot (135).png" alt="alt text" width="400">
+<img src="images/Screenshot (135).png" alt="no-reply email" width="400">
 
 ## 3. Architecture Diagram
 
-<img src="images/architecture diagram.png" alt="alt text" width="700">
+<img src="images/architecture diagram.png" alt="AWS architecture diagram showing the Fider application deployed on ECS Fargate" width="700">
 
-- Two Public Subnets
-- Two Private Subnets
-- Two availability-zones (considering high-availability)
-- Two NAT Gateway's (1 per public subnet)
-- ECS cluster per availability-zone
-- S3 bucket (to store Terraform statefile remotely with state locking enabled)
-- IAM Roles considering least-privilege
-- OIDC
+- One VPC containing two public and two private subnets.
+- Subnets distributed across two Availability Zones (eu-west-2a and eu-west-2b).
+- Two NAT Gateways, with one deployed in each public subnet.
+- One ECS cluster running a Fargate service configured with two desired tasks across the private subnets.
+- One internet-facing Application Load Balancer deployed across the public subnets.
+- One private RDS PostgreSQL instance.
+- Amazon ECR for storing Docker images.
+- Amazon S3 for remote Terraform state storage, with state locking enabled.
+- GitHub Actions authenticating with AWS through OpenID Connect (OIDC).
+- IAM roles and policies defining permissions for GitHub Actions and ECS.
+- Amazon SES for application email delivery.
 
-I was unable to place a standby RDS instance in the other availability zone (eu-west-2b) since I was using an account on the AWS free tier, which is an improvement I would make in the future.
+The RDS instance uses a Single-AZ deployment. When initially configuring the database, I selected the AWS Free Tier template, which made the Multi-AZ deployment options unavailable in the console.
+
+A Multi-AZ deployment would provide a standby database instance in another Availability Zone, improving database availability. This is an improvement I would consider for a production environment.
 
 ## 4. Project Setup
 
