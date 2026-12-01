@@ -1,5 +1,19 @@
 # AWS ECS Fargate Project using Fider application
 
+![Compute](https://img.shields.io/badge/Compute-ECS%20Fargate-FF9900)
+![IaC](https://img.shields.io/badge/IaC-Terraform-7B42BC)
+![Containerisation](https://img.shields.io/badge/Containerisation-Docker-2496ED)
+![Registry](https://img.shields.io/badge/Registry-Amazon%20ECR-FF9900)
+![Database](https://img.shields.io/badge/Database-RDS%20PostgreSQL-527FFF)
+![Networking](https://img.shields.io/badge/Networking-AWS%20VPC-FF9900)
+![Load Balancing](https://img.shields.io/badge/Load%20Balancing-ALB-FF9900)
+![State](https://img.shields.io/badge/State-S3%20Remote%20Backend-569A31)
+![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF)
+![Auth](https://img.shields.io/badge/Auth-GitHub%20OIDC-181717)
+![TLS](https://img.shields.io/badge/TLS-ACM%20HTTPS-2E8B57)
+![DNS](https://img.shields.io/badge/DNS-Cloudflare-F38020)
+![Email](https://img.shields.io/badge/Email-Amazon%20SES-E7157B)
+
 ### Table of Contents
 
 1. Project Overview
@@ -128,7 +142,8 @@ terraform apply
 
 The application is currently not running to avoid unnecessary AWS costs.
 
-**IMPORTANT:** Do not cancel a pipeline run while `terraform apply` or `terraform destroy` steps are running. It can leave AWS resources untracked by the Terraform state and leave the state locked.
+> [!NOTE]
+> Do not cancel a pipeline run while `terraform apply` or `terraform destroy` steps are running. It can leave AWS resources untracked by the Terraform state and leave the state locked.
 
 ## 5. Development Process
 
