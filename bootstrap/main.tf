@@ -15,7 +15,7 @@ resource "aws_iam_role" "githubOIDC_role" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-            "token.actions.githubusercontent.com:sub" = "repo:libaan-5@148897102/ecs-project@1359531802:ref:refs/heads/main"
+            "token.actions.githubusercontent.com:sub" = "repo:libaan-5@148897102/ecs-fider-project@1359531802:ref:refs/heads/main"
           }
         }
       },
@@ -82,7 +82,7 @@ data "aws_iam_policy_document" "backend_s3" {
       variable = "s3:prefix"
 
       values = [
-        "ecs-project/infrastructure/terraform.tfstate"
+        "ecs-fider-project/infrastructure/terraform.tfstate"
       ]
     }
   }
@@ -95,7 +95,7 @@ data "aws_iam_policy_document" "backend_s3" {
     ]
 
     resources = [
-      "arn:aws:s3:::libaan-ecs-terraform-state-463256610751/ecs-project/infrastructure/terraform.tfstate"
+      "arn:aws:s3:::libaan-ecs-terraform-state-463256610751/ecs-fider-project/infrastructure/terraform.tfstate"
     ]
   }
 
@@ -108,7 +108,7 @@ data "aws_iam_policy_document" "backend_s3" {
     ]
 
     resources = [
-      "arn:aws:s3:::libaan-ecs-terraform-state-463256610751/ecs-project/infrastructure/terraform.tfstate.tflock"
+      "arn:aws:s3:::libaan-ecs-terraform-state-463256610751/ecs-fider-project/infrastructure/terraform.tfstate.tflock"
     ]
   }
 }

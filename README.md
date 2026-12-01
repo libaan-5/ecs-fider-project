@@ -14,11 +14,13 @@
 ![DNS](https://img.shields.io/badge/DNS-Cloudflare-F38020)
 ![Email](https://img.shields.io/badge/Email-Amazon%20SES-E7157B)
 
+<img src="images/architecture diagram.png" alt="AWS architecture diagram showing the Fider application deployed on ECS Fargate" width="700">
+
 ### Table of Contents
 
 1. Project Overview
 2. Application Demo
-3. Architecture Diagram
+3. Architecture Overview
 4. Project Setup
 5. Development Process
 6. Project Structure
@@ -40,7 +42,7 @@ I chose AWS Fargate because I wanted to focus on deploying and managing containe
 
 With Fargate, AWS manages the underlying compute infrastructure, allowing me to define the CPU and memory requirements for my ECS tasks while focusing on the application and its deployment.
 
-### 1b. Why use Fargate? Why not a Virtual Machine or a Platform-as-a-Service?
+### 1b. Why not a Virtual Machine or a Platform-as-a-Service?
 
 My aim was to gain practical experience configuring cloud infrastructure rather than relying on a platform that abstracts most of the underlying infrastructure.
 
@@ -50,9 +52,10 @@ I also wanted to containerise the application using Docker. Containers package a
 
 Unlike traditional virtual machines, containers generally share the host operating system's kernel rather than running a separate guest operating system. This typically makes containers more lightweight in terms of resource overhead.
 
-### 1c. Expected traffic
+### 1c. Expected traffic and Availability
 
-This is a portfolio project intended for demonstration purposes rather than a production application.
+> [!NOTE]
+> This is a portfolio project intended for demonstration purposes rather than a production application. Therefore, the application is currently not running to avoid unnecessary AWS costs. 
 
 I expect relatively low traffic, primarily from occasional users accessing the application to explore its functionality.
 
@@ -78,11 +81,9 @@ Fider notification email sent from the configured no-reply address:
 
 <img src="images/Screenshot (134).png" alt="Fider email notification received from the configured no-reply address" width="600">
 
-<img src="images/Screenshot (135).png" alt="no-reply email" width="400">
+<img src="images/Screenshot (135).png" alt="Demonstrating the no-reply email belongs to me" width="400">
 
-## 3. Architecture Diagram
-
-<img src="images/architecture diagram.png" alt="AWS architecture diagram showing the Fider application deployed on ECS Fargate" width="700">
+## 3. Architecture Overview
 
 - One VPC containing two public and two private subnets.
 - Subnets distributed across two Availability Zones (eu-west-2a and eu-west-2b).
@@ -113,9 +114,10 @@ The project uses Terraform to provision the AWS infrastructure and GitHub Action
 - Docker
 - GitHub Actions
 
-### 4b. Local Setup
+### 4b. Local Application Testing
 
-- In `fider/app/cmd/routes.go`, there was a health endpoint: "/_health"
+- I verified the Fider application's health endpoint during local development.
+- The endpoint was defined in `fider/app/cmd/routes.go` at `/_health`.
 - When I visited it, it returned `{"status":"Healthy"}` confirming that the app was healthy. 
 
 ![alt text](<images/Screenshot (32).png>)
@@ -138,11 +140,9 @@ terraform apply
 
 2. After the bootstrap config is up, run the GitHub Actions 'apply.yml' pipeline which will provision the Fider applications infrastructure.
 
-3. After, run the the GitHub Actions 'build.yml' pipeline, to build and push the Docker image to AWS ECR using both the Git commit SHA and `latest` tags.
+3. After, run the GitHub Actions 'build.yml' pipeline, to build and push the Docker image to AWS ECR using both the Git commit SHA and `latest` tags.
 
-The application is currently not running to avoid unnecessary AWS costs.
-
-> [!NOTE]
+> [!IMPORTANT]
 > Do not cancel a pipeline run while `terraform apply` or `terraform destroy` steps are running. It can leave AWS resources untracked by the Terraform state and leave the state locked.
 
 ## 5. Development Process
@@ -182,7 +182,7 @@ ecs-fider-project/
 ├── .github/
 │   └── workflows
 │       ├── apply.yml
-│       ├── deploy.yml
+│       ├── build.yml
 │       └── destroy.yml
 │       
 ├── bootstrap/
