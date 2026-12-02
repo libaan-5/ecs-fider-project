@@ -1,0 +1,7 @@
+fider/fider
+fider/node_modules/
+.git
+.gitignore
+.dockerignore
+docker-compose.yml
+.md

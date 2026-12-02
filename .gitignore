@@ -59,7 +59,6 @@ kubeconfig
 
 # Docker
 docker-compose.override.yml
-.dockerignore
 .docker/
 .dockercfg
 
