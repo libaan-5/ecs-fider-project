@@ -34,7 +34,9 @@ FROM debian:bookworm-slim
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
     && update-ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system fider \
+    && useradd --system --gid fider --no-create-home fider
 
 WORKDIR /app
 
@@ -50,6 +52,7 @@ COPY --from=node_build_stage /app/scripts ./scripts
 COPY --from=node_build_stage /app/views ./views
 COPY --from=node_build_stage /app/static ./static
 
+USER fider 
 EXPOSE 3000
 SHELL ["/bin/bash", "-c"]
 CMD ./fider migrate && ./fider
