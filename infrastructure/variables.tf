@@ -42,3 +42,7 @@ variable "oauth_github_clientid" {
   type      = string
   sensitive = true
 }
+
+variable "image_tag" {
+  type = string
+}

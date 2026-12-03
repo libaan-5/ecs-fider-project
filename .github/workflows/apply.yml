@@ -49,5 +49,6 @@ jobs:
             TF_VAR_oauth_github_secret: ${{ secrets.OAUTH_GITHUB_SECRET }}
             TF_VAR_oauth_github_clientid: ${{ secrets.OAUTH_GITHUB_CLIENTID }}
         run: terraform apply -auto-approve
+          -var="image_tag=${{ github.sha }}"
         
 

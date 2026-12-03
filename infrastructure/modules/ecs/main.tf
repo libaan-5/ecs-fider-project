@@ -46,7 +46,7 @@ resource "aws_ecs_task_definition" "service" {
   container_definitions = jsonencode([
     {
       name      = "first"
-      image     = "${var.repository_url}:latest"
+      image     = "${var.repository_url}:${var.image_tag}"
       memory    = 768
       essential = true
       portMappings = [

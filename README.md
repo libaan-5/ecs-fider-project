@@ -225,7 +225,7 @@ ecs-fider-project/
 
 Screenshots of the pipelines running successfully.
 
-Docker image build pipeline (deploy.yml):
+Docker image build pipeline (build.yml):
 
 <img src="images/Screenshot (131).png" alt="alt text" width="1000">
 

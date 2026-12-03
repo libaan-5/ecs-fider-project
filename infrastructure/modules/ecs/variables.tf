@@ -57,3 +57,8 @@ variable "oauth_github_secret" {
   type      = string
   sensitive = true
 }
+
+variable "image_tag" {
+  type = string
+}
+

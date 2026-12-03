@@ -37,6 +37,7 @@ module "ecs" {
   oauth_google_clientid = var.oauth_google_clientid
   oauth_github_secret   = var.oauth_github_secret
   oauth_github_clientid = var.oauth_github_clientid
+  image_tag             = var.image_tag
 }
 
 module "rds" {
