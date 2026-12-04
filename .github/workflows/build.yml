@@ -30,6 +30,16 @@ jobs:
           docker tag 463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:${{ github.sha }} \
           463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:latest
 
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: '463256610751.dkr.ecr.eu-west-2.amazonaws.com/ecs_fider_repo:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: 'os,library'
+          severity: 'CRITICAL,HIGH'
+
       - name: Log in to ECR
         run: |
           aws ecr get-login-password --region eu-west-2 | \
