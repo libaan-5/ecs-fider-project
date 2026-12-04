@@ -45,4 +45,5 @@ variable "oauth_github_clientid" {
 
 variable "image_tag" {
   type = string
+  default = "latest"
 }
