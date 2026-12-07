@@ -18,15 +18,22 @@
 
 ### Table of Contents
 
-1. Project Overview
-2. Application Demo
-3. Architecture Overview
-4. Project Setup
-5. Development Process
-6. Project Structure
-7. Pipeline Screenshots
+<a id="toc-po"></a>
+1. [Project Overview](#toc-po)
+<a id="toc-ad"></a>
+2. [Application Demo](#toc-ad)
+<a id="toc-ao"></a>
+3. [Architecture Overview](#toc-ao)
+<a id="toc-setup"></a>
+4. [Project Setup](#toc-setup)
+<a id="toc-dp"></a>
+5. [Development Process](#toc-dp)
+<a id="toc-structure"></a>
+6. [Project Structure](#toc-structure)
+<a id="toc-pipeline"></a>
+7. [Pipeline Screenshots](#toc-pipeline)
 
-## 1. Project Overview
+## [1. Project Overview](#toc-po)
 
 Fider is a collaborative open platform to collect, prioritize feedback and vote on features.
 
@@ -63,7 +70,7 @@ The architecture uses an Application Load Balancer to distribute incoming reques
 
 This improves application availability by allowing tasks to run across separate Availability Zones. However, the architecture has not been load-tested, and the RDS database remains a Single-AZ deployment. 
 
-## 2. Application Demo
+## [2. Application Demo](#toc-ad)
 
 Creating a new Fider account:
 
@@ -83,7 +90,7 @@ Fider notification email sent from the configured no-reply address:
 
 <img src="images/Screenshot (135).png" alt="Demonstrating the no-reply email belongs to me" width="400">
 
-## 3. Architecture Overview
+## [3. Architecture Overview](#toc-ao)
 
 - One VPC containing two public and two private subnets.
 - Subnets distributed across two Availability Zones (eu-west-2a and eu-west-2b).
@@ -101,7 +108,7 @@ The RDS instance uses a Single-AZ deployment. When initially configuring the dat
 
 A Multi-AZ deployment would provide a standby database instance in another Availability Zone, improving database availability. This is an improvement I would consider for a production environment.
 
-## 4. Project Setup
+## [4. Project Setup](#toc-setup)
 
 The project uses Terraform to provision the AWS infrastructure and GitHub Actions to automate infrastructure provisioning, destruction and Docker image publishing.
 
@@ -145,7 +152,7 @@ terraform apply
 > [!IMPORTANT]
 > Do not cancel a pipeline run while `terraform apply` or `terraform destroy` steps are running. It can leave AWS resources untracked by the Terraform state and leave the state locked.
 
-## 5. Development Process
+## [5. Development Process](#toc-dp)
 
 To create the project, I employed an agile development process where I made small iterative changes as commits.
 
@@ -175,7 +182,7 @@ I would use workflow_dispatch so that I could manually run each individual pipel
 
 GitHub Actions authenticates with AWS through OpenID Connect (OIDC), allowing workflows to assume an IAM role and obtain temporary AWS credentials without storing long-lived AWS access keys.
 
-## 6. Project Structure
+## [6. Project Structure](#toc-structure)
 
 ```
 ecs-fider-project/
@@ -221,7 +228,7 @@ ecs-fider-project/
 └── README.md
 ```
 
-## 7. Pipeline Screenshots
+## [7. Pipeline Screenshots](#toc-pipeline)
 
 Screenshots of the pipelines running successfully.
 
