@@ -227,7 +227,7 @@ Screenshots of the pipelines running successfully.
 
 Docker image build pipeline (build.yml):
 
-<img src="images/Screenshot (131).png" alt="alt text" width="1000">
+<img src="images/Screenshot (144).png" alt="alt text" width="1000">
 
 Build terraform infrastructure (apply.yml):
 
