@@ -1,5 +1,5 @@
 # Stage 1: Build Server
-FROM golang:1.27.1-bookworm AS go_build_stage
+FROM golang:1.27.4-bookworm AS go_build_stage
 
 WORKDIR /app
 
@@ -32,6 +32,7 @@ RUN make build-ui && make build-ssr
 FROM debian:bookworm-slim
 
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends ca-certificates \
     && update-ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
