@@ -45,8 +45,11 @@
 <a id="toc-structure"></a>
 7. [Project Structure](#7-project-structure)
 
+<a id="toc-structure"></a>
+8. [Future Improvements](#8-future-improvements)
+
 <a id="toc-pipeline"></a>
-8. [Pipeline Screenshots](#8-pipeline-screenshots)
+9. [Pipeline Screenshots](#9-pipeline-screenshots)
 
 ## [1. Project Overview](#toc)
 
@@ -223,7 +226,15 @@ ecs-fider-project/
 └── README.md
 ```
 
-## [8. Pipeline Screenshots](#toc)
+## [8. Future Improvements](#toc)
+
+- **Move the ECR repository into `bootstrap/`:** `apply.yml` currently creates the ECR repository, so ECS tasks start before an image exists and `build.yml` can only run afterwards. Creating the repository in the bootstrap configuration would let the image be built and pushed before `apply.yml` runs, and would keep images when I run `destroy.yml`.
+- **Least-privilege IAM:** tighten the permissions on the GitHub Actions role and the ECS task roles to only the actions they need.
+- **PR-triggered checks:** run `terraform fmt`, `validate` and `plan` on pull requests, with `apply` only on merge.
+- **Multi-AZ RDS:** remove the database as a single point of failure.
+- **VPC endpoints:** add endpoints for ECR, S3 and CloudWatch Logs to cut NAT data charges.
+
+## [9. Pipeline Screenshots](#toc)
 
 Screenshots of the pipelines running successfully.
 
