@@ -16,11 +16,11 @@
   <img src="https://img.shields.io/badge/Email-Amazon%20SES-E7157B" />
 </p>
 
-<p align="center">End-to-end AWS project deploying Fider on ECS Fargate using Terraform, Docker, and GitHub Actions CI/CD.</p>
+<p align="center">End-to-end AWS deployment of Fider on ECS Fargate, provisioned with Terraform and deployed through GitHub Actions (OIDC, Trivy image scanning, SHA-tagged images). Runs across two Availability Zones behind an ALB with HTTPS.</p>
 
 ## Architecture Diagram
 
-<img src="images/architecture diagram.png" alt="AWS architecture diagram showing the Fider application deployed on ECS Fargate" width="700">
+<img src="images/architecture diagram.png" alt="AWS architecture diagram showing the Fider application deployed on ECS Fargate" width="600">
 
 <a id="toc"></a>
 ## Table of Contents
