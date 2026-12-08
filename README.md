@@ -17,7 +17,7 @@
 <img src="images/architecture diagram.png" alt="AWS architecture diagram showing the Fider application deployed on ECS Fargate" width="700">
 
 <a id="toc"></a>
-### Table of Contents
+## Table of Contents
 
 <a id="toc-po"></a>1. [Project Overview](#1-project-overview)
 
@@ -30,17 +30,18 @@
 <a id="toc-setup"></a>
 4. [Project Setup](#4-project-setup)
 
-<a id="toc-dp"></a>
-5. [Development Process](#5-development-process)
+<a id="toc-cicd"></a>
+5. [CI/CD Pipelines](#5-cicd-pipelines)
+
+<a id="toc-security"></a>
+6. [Security](#6-security)
 
 <a id="toc-structure"></a>
-6. [Project Structure](#6-project-structure)
+7. [Project Structure](#7-project-structure)
 
 <a id="toc-pipeline"></a>
-7. [Pipeline Screenshots](#7-pipeline-screenshots)
+8. [Pipeline Screenshots](#8-pipeline-screenshots)
 
-
-<a id="project-overview"></a>
 ## [1. Project Overview](#toc)
 
 Fider is a collaborative open platform to collect, prioritize feedback and vote on features.
@@ -51,26 +52,35 @@ The infrastructure is provisioned using Terraform, while GitHub Actions is used 
 
 The project was developed incrementally, starting with manual AWS provisioning (ClickOps), followed by Infrastructure as Code and finally CI/CD automation.
 
-### 1a. Why ECS Fargate over ECS EC2?
+### 1a. Key Design Decisions
 
-I chose AWS Fargate because I wanted to focus on deploying and managing containerised applications without having to provision, patch or maintain the underlying EC2 instances.
+|  | Decision | Alternatives | Why | Trade-off |
+|---|---|---|---|---|
+| **Compute** | ECS Fargate | ECS on EC2, EKS | Avoids managing and patching EC2 instances. | Can be more expensive than EC2 for tasks running continuously |
+| **Hosting** | Docker on AWS (ECS) | VM (EC2), PaaS (Elastic Beanstalk, Render) | Full control over VPC, IAM and ALB configuration. | More setup and operational effort than a PaaS. |
+| **NAT** | 2 NAT Gateways | 1 NAT Gateway, VPC endpoints |  Tasks need outbound internet (Google OAuth token exchange); one NAT per AZ avoids a single point of failure. | Roughly doubles NAT Gateway costs. |
+| **Database** | Single-AZ RDS | Multi-AZ RDS | Lower cost; AWS Free Tier doesn't offer Multi-AZ | Less availability; Multi-AZ is the production choice. |
 
-With Fargate, AWS manages the underlying compute infrastructure, allowing me to define the CPU and memory requirements for my ECS tasks while focusing on the application and its deployment.
-
-### 1b. Why not a Virtual Machine or a Platform-as-a-Service?
-
-My aim was to gain practical experience configuring cloud infrastructure rather than relying on a platform that abstracts most of the underlying infrastructure.
-
-Using AWS allowed me to work with services such as VPC, IAM, ECS, ECR, RDS and Application Load Balancers.
-
-I also wanted to containerise the application using Docker. Containers package an application and its dependencies into a consistent image that can be deployed across different environments.
-
-Unlike traditional virtual machines, containers generally share the host operating system's kernel rather than running a separate guest operating system. This typically makes containers more lightweight in terms of resource overhead.
-
-### 1c. Expected traffic and Availability
+### 1b. Costs Breakdown
 
 > [!NOTE]
-> This is a portfolio project intended for demonstration purposes rather than a production application. Therefore, the application is currently not running to avoid unnecessary AWS costs. 
+> This is a portfolio project, so the infrastructure is torn down between sessions (`destroy.yml`) to avoid idle AWS costs.
+
+Approximate cost if left running 24/7 (eu-west-2, AWS Pricing Calculator):
+
+| Component | Approx. monthly cost |
+|---|---|
+| NAT Gateways (x2, one per AZ) | $73 |
+| RDS PostgreSQL (db.t3.micro, single-AZ) | $61 |
+| Fargate (2 tasks, 0.5 vCPU / 1 GB) | $41 |
+| Application Load Balancer | $20 |
+| **Total** | **~$196 USD** |
+
+*Assumes ~7 GB/month NAT data processing and low traffic.*
+
+**Reducing cost:** use a single NAT Gateway outside production (saves ~$36/month), add VPC endpoints for ECR, S3 and CloudWatch Logs to cut NAT data charges, and run a single task in dev.
+
+### 1c. Expected traffic and Availability
 
 I expect relatively low traffic, primarily from occasional users accessing the application to explore its functionality.
 
@@ -112,15 +122,11 @@ Fider notification email sent from the configured no-reply address:
 - IAM roles and policies defining permissions for GitHub Actions and ECS.
 - Amazon SES for application email delivery.
 
-The RDS instance uses a Single-AZ deployment. When initially configuring the database, I selected the AWS Free Tier template, which made the Multi-AZ deployment options unavailable in the console.
-
-A Multi-AZ deployment would provide a standby database instance in another Availability Zone, improving database availability. This is an improvement I would consider for a production environment.
-
 ## [4. Project Setup](#toc)
 
 The project uses Terraform to provision the AWS infrastructure and GitHub Actions to automate infrastructure provisioning, destruction and Docker image publishing.
 
-#### 4a. Project Dependencies:
+### 4a. Project Dependencies:
 
 - An AWS account
 - A domain managed through Cloudflare
@@ -133,7 +139,8 @@ The project uses Terraform to provision the AWS infrastructure and GitHub Action
 
 - I verified the Fider application's health endpoint during local development.
 - The endpoint was defined in `fider/app/cmd/routes.go` at `/_health`.
-- When I visited it, it returned `{"status":"Healthy"}` confirming that the app was healthy. 
+
+Health endpoint returning `{"status":"Healthy"}` confirming the app was healthy:
 
 ![alt text](<images/Screenshot (32).png>)
 
@@ -141,56 +148,34 @@ Fider Account Verification Page (Local Deployment):
 
 <img src="images/Screenshot (41).png" alt="no-reply email" width="700">
 
-### 4c. Pipeline Setup
+## [5. CI/CD Pipelines](#toc)
 
-Steps I took to run the Fider app using GitHub Actions:
+All 3 pipelines run using workflow_dispatch for easy deployment and cost control:
 
-1. Apply the bootstrap configuration separately to create the S3 backend and GitHub Actions OIDC resources.
+| Workflow | Purpose |
+|---|---|
+| `apply.yml` | Runs `terraform init`, `fmt,` `validate` and `plan`, then provisions the infrastructure (`apply`) |
+| `build.yml` | Builds the Docker image, scans it with Trivy for vulnerabilities, pushes it to ECR tagged with the commit SHA and `latest`, and updates the ECS service so the new image rolls out |
+| `destroy.yml` | Tears down the infrastructure |
 
-```
-cd bootstrap
+### Running it:
 
-terraform apply
-```
-
-2. After the bootstrap config is up, run the GitHub Actions 'apply.yml' pipeline which will provision the Fider applications infrastructure.
-
-3. After, run the GitHub Actions 'build.yml' pipeline, to build and push the Docker image to AWS ECR using both the Git commit SHA and `latest` tags.
+1. Apply the bootstrap configuration locally to create the S3 backend and GitHub Actions OIDC resources.
+2. Run `apply.yml` to provision the infrastructure.
+3. Run `build.yml` to push the image and deploy it.
 
 > [!IMPORTANT]
-> Do not cancel a pipeline run while `terraform apply` or `terraform destroy` steps are running. It can leave AWS resources untracked by the Terraform state and leave the state locked.
+> Do not cancel a pipeline run while `terraform apply` or `terraform destroy` steps are running. It can leave resources untracked by the Terraform state and leave the state locked.
 
-## [5. Development Process](#toc)
+## [6. Security](#toc)
 
-To create the project, I employed an agile development process where I made small iterative changes as commits.
+- **No long-lived AWS credentials:** GitHub Actions assumes an IAM role via OIDC.
+- **Non-root container:** the application runs as a dedicated non-root user.
+- **Private networking:** ECS tasks and RDS are in private subnets and not publicly accessible. The ALB is the only public entry point.
+- **HTTPS:** TLS terminates at the ALB with an ACM certificate.
+- **Image scanning:** Build pipeline scanned with Trivy, it fails when high or critical vulnerabilities are found.
 
-### 5a. Earliest Version (ClickOps)
-
-I initially provisioned the AWS infrastructure manually through the AWS Console.
-
-This helped me understand how the different AWS services interacted before rebuilding the architecture using Terraform and GitHub Actions.
-
-### 5b. Later version (IaC)
-
-I introduced Terraform to define and provision the AWS infrastructure as code.
-
-I used `terraform plan`, `terraform apply` and `terraform destroy` to review changes, provision resources and tear down the infrastructure.
-
-I also made incremental Git commits to keep changes manageable, making it easier to review previous implementations and to revert changes when necessary.
-
-### 5c. Final version (IaC + CI/CD)
-
-In the final version, I integrated Terraform with GitHub Actions to automate infrastructure management and Docker image pushing.
-
-- build.yml pushed my docker image to ECR.
-- apply.yml provisioned the infrastructure.
-- destroy.yml destroyed my infrastructure.
-
-I would use workflow_dispatch so that I could manually run each individual pipeline.
-
-GitHub Actions authenticates with AWS through OpenID Connect (OIDC), allowing workflows to assume an IAM role and obtain temporary AWS credentials without storing long-lived AWS access keys.
-
-## [6. Project Structure](#toc)
+## [7. Project Structure](#toc)
 
 ```
 ecs-fider-project/
@@ -236,8 +221,7 @@ ecs-fider-project/
 └── README.md
 ```
 
-<a id="toc-setup"></a>
-## [7. Pipeline Screenshots](#toc)
+## [8. Pipeline Screenshots](#toc)
 
 Screenshots of the pipelines running successfully.
 
