@@ -1,18 +1,24 @@
-# AWS ECS Fargate Project using Fider application
+# <p align="center">AWS ECS Fargate Project using Fider application</p>
 
-![Compute](https://img.shields.io/badge/Compute-ECS%20Fargate-FF9900)
-![IaC](https://img.shields.io/badge/IaC-Terraform-7B42BC)
-![Containerisation](https://img.shields.io/badge/Containerisation-Docker-2496ED)
-![Registry](https://img.shields.io/badge/Registry-Amazon%20ECR-FF9900)
-![Database](https://img.shields.io/badge/Database-RDS%20PostgreSQL-527FFF)
-![Networking](https://img.shields.io/badge/Networking-AWS%20VPC-FF9900)
-![Load Balancing](https://img.shields.io/badge/Load%20Balancing-ALB-FF9900)
-![State](https://img.shields.io/badge/State-S3%20Remote%20Backend-569A31)
-![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF)
-![Auth](https://img.shields.io/badge/Auth-GitHub%20OIDC-181717)
-![TLS](https://img.shields.io/badge/TLS-ACM%20HTTPS-2E8B57)
-![DNS](https://img.shields.io/badge/DNS-Cloudflare-F38020)
-![Email](https://img.shields.io/badge/Email-Amazon%20SES-E7157B)
+<p align="center">
+  <img src="https://img.shields.io/badge/Compute-ECS%20Fargate-FF9900" />
+  <img src="https://img.shields.io/badge/IaC-Terraform-7B42BC" />
+  <img src="https://img.shields.io/badge/Containerisation-Docker-2496ED" />
+  <img src="https://img.shields.io/badge/Registry-Amazon%20ECR-FF9900" />
+  <img src="https://img.shields.io/badge/Database-RDS%20PostgreSQL-527FFF" />
+  <img src="https://img.shields.io/badge/Networking-AWS%20VPC-FF9900" />
+  <img src="https://img.shields.io/badge/Load%20Balancing-ALB-FF9900" />
+  <img src="https://img.shields.io/badge/State-S3%20Remote%20Backend-569A31" />
+  <img src="https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF" />
+  <img src="https://img.shields.io/badge/Auth-GitHub%20OIDC-181717" />
+  <img src="https://img.shields.io/badge/TLS-ACM%20HTTPS-2E8B57" />
+  <img src="https://img.shields.io/badge/DNS-Cloudflare-F38020" />
+  <img src="https://img.shields.io/badge/Email-Amazon%20SES-E7157B" />
+</p>
+
+<p align="center">End-to-end AWS project deploying Fider on ECS Fargate using Terraform, Docker, and GitHub Actions CI/CD.</p>
+
+## Architecture Diagram
 
 <img src="images/architecture diagram.png" alt="AWS architecture diagram showing the Fider application deployed on ECS Fargate" width="700">
 
