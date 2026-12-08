@@ -50,11 +50,9 @@
 
 ## [1. Project Overview](#toc)
 
-Fider is a collaborative open platform to collect, prioritize feedback and vote on features.
+[Fider](https://www.fider.io/) is a collaborative open platform to collect, prioritize feedback and vote on features. This project uses the upstream source from [getfider/fider](https://github.com/getfider/fider), unmodified, in `fider/`. The infrastructure, Terraform, Docker setup and CI/CD pipelines are my own work.
 
 I chose this application because it requires persistent data storage, introducing the additional challenge of integrating a relational database into the deployment architecture.
-
-The infrastructure is provisioned using Terraform, while GitHub Actions is used to automate infrastructure provisioning and Docker image publishing. 
 
 The project was developed incrementally, starting with manual AWS provisioning (ClickOps), followed by Infrastructure as Code and finally CI/CD automation.
 
@@ -92,7 +90,7 @@ I expect relatively low traffic, primarily from occasional users accessing the a
 
 The architecture uses an Application Load Balancer to distribute incoming requests across registered ECS tasks. The ECS service is configured with a desired count of two Fargate tasks and uses private subnets across two Availability Zones.
 
-This improves application availability by allowing tasks to run across separate Availability Zones. However, the architecture has not been load-tested, and the RDS database remains a Single-AZ deployment. 
+This improves application availability by allowing tasks to run across separate Availability Zones. The architecture has not been load-tested.
 
 ## [2. Application Demo](#toc)
 
@@ -129,8 +127,6 @@ Fider notification email sent from the configured no-reply address:
 - Amazon SES for application email delivery.
 
 ## [4. Project Setup](#toc)
-
-The project uses Terraform to provision the AWS infrastructure and GitHub Actions to automate infrastructure provisioning, destruction and Docker image publishing.
 
 ### 4a. Project Dependencies:
 
