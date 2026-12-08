@@ -50,7 +50,7 @@
 
 ## [1. Project Overview](#toc)
 
-[Fider](https://www.fider.io/) is a collaborative open platform to collect, prioritize feedback and vote on features. This project uses the upstream source from [getfider/fider](https://github.com/getfider/fider), unmodified, in `fider/`. The infrastructure, Terraform, Docker setup and CI/CD pipelines are my own work.
+[Fider](https://www.fider.io/) is a collaborative open platform to collect, prioritize feedback and vote on features. The application source code originates from [getfider/fider](https://github.com/getfider/fider); the infrastructure, Terraform, Docker setup and CI/CD pipelines are my own work.
 
 I chose this application because it requires persistent data storage, introducing the additional challenge of integrating a relational database into the deployment architecture.
 
@@ -156,7 +156,7 @@ All 3 pipelines run using workflow_dispatch for easy deployment and cost control
 
 | Workflow | Purpose |
 |---|---|
-| `apply.yml` | Runs `terraform init`, `fmt,` `validate` and `plan`, then provisions the infrastructure (`apply`) |
+| `apply.yml` | Runs `terraform init`, `fmt`, `validate` and `plan`, then provisions the infrastructure (`apply`) |
 | `build.yml` | Builds the Docker image, scans it with Trivy for vulnerabilities, pushes it to ECR tagged with the commit SHA and `latest`, and updates the ECS service so the new image rolls out |
 | `destroy.yml` | Tears down the infrastructure |
 
