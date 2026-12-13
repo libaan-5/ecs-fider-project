@@ -140,7 +140,9 @@ Fider notification email sent from the configured no-reply address:
 - Terraform
 - Docker
 
-### 4b. Local Application Testing
+### 4b. Application Health Checks
+
+#### 1) Local Application Health Check:
 
 - I verified the Fider application's health endpoint during local development.
 - The endpoint was defined in `fider/app/cmd/routes.go` at `/_health`.
@@ -152,6 +154,15 @@ Health endpoint returning `{"status":"Healthy"}` confirming the app was healthy:
 Fider Account Verification Page (Local Deployment):
 
 <img src="images/Screenshot (41).png" alt="no-reply email" width="700">
+
+#### 2) Deployed Application Health Check:
+
+- Target group periodically checks the health of the application.
+- Both registered ECS tasks reported healthy target statuses, confirming that they are passing the configured ALB health checks.
+
+Target group showing healthy targets (AWS console):
+
+<img src="images/Screenshot (147).png" alt="target group health checks in aws console" width="700">
 
 ## [5. CI/CD Pipelines](#toc)
 
