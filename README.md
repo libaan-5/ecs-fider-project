@@ -97,6 +97,14 @@ This improves application availability by allowing tasks to run across separate 
 
 ## [2. Application Demo](#toc)
 
+### 2a. Local Application Demo
+
+Fider Account Verification Page:
+
+<img src="images/Screenshot (41).png" alt="no-reply email" width="700">
+
+### 2b. Deployed Application Demo
+
 Creating a new Fider account:
 
 https://github.com/user-attachments/assets/ca0aee64-f7c2-4b8e-8ee6-2d1a938911e3
@@ -150,10 +158,6 @@ Fider notification email sent from the configured no-reply address:
 Health endpoint returning `{"status":"Healthy"}` confirming the app was healthy:
 
 ![alt text](<images/Screenshot (32).png>)
-
-Fider Account Verification Page (Local Deployment):
-
-<img src="images/Screenshot (41).png" alt="no-reply email" width="700">
 
 #### 2) Deployed Application Health Check:
 
