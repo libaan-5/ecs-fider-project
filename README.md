@@ -143,7 +143,7 @@ Fider notification email sent from the configured no-reply address:
 
 - An AWS account
 - A domain managed through Cloudflare
-- GitHub repository secrets for AWS configuration, database credentials, SMTP and Google/GitHub OAuth client IDs and secrets.
+- GitHub repository secrets for AWS configuration, Cloudflare API token, database credentials, SMTP and Google/GitHub OAuth client IDs and secrets.
 - A verified SES identity for email
 - Terraform
 - Docker
