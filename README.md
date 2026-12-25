@@ -175,7 +175,7 @@ All 3 pipelines run using workflow_dispatch for easy deployment and cost control
 | Workflow | Purpose |
 |---|---|
 | `apply.yml` | Runs `terraform init`, `fmt`, `validate` and `plan`, then provisions the infrastructure (`apply`) |
-| `build.yml` | Builds the Docker image, scans it with Trivy for vulnerabilities, pushes it to ECR tagged with the commit SHA and `latest`, and updates the ECS service so the new image rolls out |
+| `build.yml` | Builds the Docker image, scans it with Trivy for vulnerabilities and pushes it to ECR tagged with the commit SHA and `latest`|
 | `destroy.yml` | Tears down the infrastructure |
 
 ### Running it:
