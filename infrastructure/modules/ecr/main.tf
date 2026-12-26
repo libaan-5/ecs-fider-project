@@ -1,3 +1,3 @@
 data "aws_ecr_repository" "app" {
-  name = "fider"
+  name = "ecs_fider_repo"
 }
