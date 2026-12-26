@@ -243,7 +243,6 @@ ecs-fider-project/
 
 ## [8. Future Improvements](#toc)
 
-- **Move the ECR repository into `bootstrap/`:** `apply.yml` currently creates the ECR repository, so ECS tasks start before an image exists and `build.yml` can only run afterwards. Creating the repository in the bootstrap configuration would let the image be built and pushed before `apply.yml` runs, and would keep images when I run `destroy.yml`.
 - **Least-privilege IAM:** tighten the permissions on the GitHub Actions role and the ECS task roles to only the actions they need.
 - **PR-triggered checks:** run `terraform fmt`, `validate` and `plan` on pull requests, with `apply` only on merge.
 - **Multi-AZ RDS:** remove the database as a single point of failure.
