@@ -31,32 +31,8 @@ data "aws_availability_zone" "az-2" {
 
 locals {
   availability_zones = {
-    az-1 = {
-
-      az = data.aws_availability_zone.az-1
-
-      private = {
-        name       = "private-1"
-        cidr_block = "10.0.11.0/24"
-      }
-      public = {
-        name       = "public-1"
-        cidr_block = "10.0.1.0/24"
-      }
-    }
-    az-2 = {
-
-      az = data.aws_availability_zone.az-2
-
-      private = {
-        name       = "private-2"
-        cidr_block = "10.0.12.0/24"
-      }
-      public = {
-        name       = "public-2"
-        cidr_block = "10.0.2.0/24"
-      }
-    }
+    "eu-west-2a" = { private_cidr = "10.0.11.0/24", public_cidr = "10.0.1.0/24" }
+    "eu-west-2b" = { private_cidr = "10.0.12.0/24", public_cidr = "10.0.2.0/24" }
   }
 }
 
@@ -66,7 +42,7 @@ resource "aws_nat_gateway" "ngw" {
   subnet_id     = aws_subnet.public[each.key].id
 
   tags = {
-    Name = "nat-gw-${each.value.public.name}"
+    Name = "nat-gw-${each.key}"
   }
 
   # To ensure proper ordering, it is recommended to add an explicit dependency
@@ -84,22 +60,22 @@ resource "aws_eip" "eip" {
 resource "aws_subnet" "private" {
   for_each          = local.availability_zones
   vpc_id            = aws_vpc.main.id
-  cidr_block        = each.value.private.cidr_block
-  availability_zone = each.value.az.name
+  cidr_block        = each.value.private_cidr
+  availability_zone = each.key
 
   tags = {
-    Name = "ecs-subnet-${each.value.private.name}"
+    Name = "ecs-subnet-private-${each.key}"
   }
 }
 
 resource "aws_subnet" "public" {
   for_each          = local.availability_zones
   vpc_id            = aws_vpc.main.id
-  cidr_block        = each.value.public.cidr_block
-  availability_zone = each.value.az.name
+  cidr_block        = each.value.public_cidr
+  availability_zone = each.key
 
   tags = {
-    Name = "ecs-subnet-${each.value.public.name}"
+    Name = "ecs-subnet-public-${each.key}"
   }
 }
 
