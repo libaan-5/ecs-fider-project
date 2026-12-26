@@ -174,15 +174,15 @@ All 3 pipelines run using workflow_dispatch for easy deployment and cost control
 
 | Workflow | Purpose |
 |---|---|
-| `apply.yml` | Runs `terraform init`, `fmt`, `validate` and `plan`, then provisions the infrastructure (`apply`) |
 | `build.yml` | Builds the Docker image, scans it with Trivy for vulnerabilities and pushes it to ECR tagged with the commit SHA and `latest`|
+| `apply.yml` | Runs `terraform init`, `fmt` and `validate` then provisions the infrastructure (`apply`) |
 | `destroy.yml` | Tears down the infrastructure |
 
 ### Running it:
 
-1. Apply the bootstrap configuration locally to create the S3 backend and GitHub Actions OIDC resources.
-2. Run `apply.yml` to provision the infrastructure.
-3. Run `build.yml` to push the image and deploy it.
+1. Apply the bootstrap configuration locally to create the ECR repo, S3 backend and GitHub Actions OIDC resources.
+2. Run `build.yml` to push the image and deploy it.
+3. Run `apply.yml` to provision the infrastructure.
 
 > [!IMPORTANT]
 > Do not cancel a pipeline run while `terraform apply` or `terraform destroy` steps are running. It can leave resources untracked by the Terraform state and leave the state locked.

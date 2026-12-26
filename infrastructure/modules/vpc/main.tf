@@ -17,16 +17,6 @@ resource "aws_internet_gateway" "gw" {
   }
 }
 
-# 2 availability zones (eu-west-2a and eu-west-2b)
-
-data "aws_availability_zone" "az-1" {
-  name = "eu-west-2a"
-}
-
-data "aws_availability_zone" "az-2" {
-  name = "eu-west-2b"
-}
-
 # Create a NAT Gateway within the VPC
 
 locals {
