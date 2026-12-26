@@ -1,5 +1,5 @@
 # Stage 1: Build Server
-FROM golang:1.27.4-bookworm AS go_build_stage
+FROM golang:1.27.5-bookworm AS go_build_stage
 
 WORKDIR /app
 
